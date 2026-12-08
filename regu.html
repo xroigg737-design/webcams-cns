@@ -351,6 +351,16 @@ footer{
 }
 footer a{ color:rgba(255,183,77,0.7); }
 
+/* ===== Missatge pendent (vermell parpellejant) ===== */
+.pending-blink{
+  color:#ef5350; font-size:1.15em; font-weight:700;
+  animation:pblink 1.4s ease-in-out infinite;
+}
+@keyframes pblink{
+  0%,100%{ opacity:1; }
+  50%{ opacity:0.35; }
+}
+
 /* ===== Selector de temporada ===== */
 .band-season{ background:linear-gradient(180deg, rgba(255,213,79,0.10), rgba(255,213,79,0) 100%); }
 .season-sw{ display:flex; gap:8px; }
@@ -801,7 +811,7 @@ function load(force){
     $('loading').hidden = true;
     $('error').hidden = false;
     $('error').innerHTML = '&#9881; <b>Temporada 2026-2027</b><br>' +
-      'Pendent de rebre el full de classificació del Club Nàutic Sitges per la nova temporada.<br><br>' +
+      '<span class="pending-blink">Pendent de rebre el full de classificació del Club Nàutic Sitges per la nova temporada.</span><br><br>' +
       'Mentrestant, pots consultar la <a href="#2025-26/senior/general" style="color:var(--accent);font-weight:700" ' +
       'onclick="event.preventDefault();document.querySelector(\'[data-season=\\\'2025-26\\\']\').click()">classificació final 2025-2026</a>.';
     $('viewGeneral').hidden = true;
