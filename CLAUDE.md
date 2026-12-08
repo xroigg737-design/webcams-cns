@@ -51,8 +51,24 @@ l'hora que toca, estàs mirant una còpia vella guardada al telèfon.
   `git merge master` des de dev primer, i tornar-hi.
 - Les dues branques han d'acabar sempre al mateix commit després de publicar.
 
+## Secció "Regates" — Regu (`regu.html`)
+Pàgina independent que mostra la classificació de Regularitat del CNS.
+- **Selector de temporada**: permet triar entre la temporada actual (en viu del
+  Google Sheet) i les temporades arxivades (dades embegudes).
+- **Temporada 2025-2026 (arxivada)**: classificació final de les 4 categories
+  (Sènior 43 emb/39 proves, Cata 12/14, Mono 5/21, Júnior 4/1) guardada com a
+  constant `ARCHIVE` dins el JS. Només mostra classificació general (no cursa a cursa).
+- **Temporada actual (en viu)**: llegeix del Google Sheet del club via
+  `var DOC = '<id>';`. Si `DOC` és buit, mostra missatge d'espera vermell parpellejant.
+  Per connectar una nova temporada, posar l'ID del full a `DOC` i els `gid` de cada
+  pestanya a l'array `CLASSES`.
+- **Google Sheet 2025-26** (ja arxivat): `1ldFW3F_l3Z95Swo9OgbmKb0KsJlXRCCN`
+  - gids: Sènior=1487945097, Cata=1269621992, Mono=1109405437, Júnior=7154635
+- **Cache del service worker**: `regu.html` es serveix des de cache (stale-while-revalidate).
+  Per forçar actualització a l'iPhone: `regu.html?reset`.
+
 ## Regles de treball
-- **SEMPRE** incrementar versió a cada deploy (format: 6.XX)
+- **SEMPRE** incrementar versió a cada deploy (format: 7.XX)
 - **SEMPRE** fer git commit + push després de cada canvi
 - **SEMPRE** acabar amb el missatge: `*** Xavi ja està, al ataque !!! ***`
 - **NO** demanar feedback intermedi — executar directament
