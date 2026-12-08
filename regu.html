@@ -486,8 +486,8 @@ footer a{ color:rgba(255,183,77,0.7); }
 (function(){
 "use strict";
 
-var DOC = '1ldFW3F_l3Z95Swo9OgbmKb0KsJlXRCCN';
-var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + DOC + '/export?format=csv&gid=';
+var DOC = ''; // pendent: URL del full 2026-2027 del club
+var SHEET_URL = DOC ? 'https://docs.google.com/spreadsheets/d/' + DOC + '/export?format=csv&gid=' : '';
 
 /* ========== ARXIU TEMPORADA 2025-2026 (classificació final) ========== */
 var ARCHIVE = {
@@ -797,6 +797,21 @@ function progress(done, total){
 
 function load(force){
   if (state.loading) return;
+  if (!DOC){
+    $('loading').hidden = true;
+    $('error').hidden = false;
+    $('error').innerHTML = '&#9881; <b>Temporada 2026-2027</b><br>' +
+      'Pendent de rebre el full de classificació del Club Nàutic Sitges per la nova temporada.<br><br>' +
+      'Mentrestant, pots consultar la <a href="#2025-26/senior/general" style="color:var(--accent);font-weight:700" ' +
+      'onclick="event.preventDefault();document.querySelector(\'[data-season=\\\'2025-26\\\']\').click()">classificació final 2025-2026</a>.';
+    $('viewGeneral').hidden = true;
+    $('viewCursa').hidden = true;
+    $('kpiBand').hidden = true;
+    $('season').textContent = 'Temporada 2026-2027';
+    $('stamp').textContent = '';
+    renderTabs();
+    return;
+  }
   state.loading = true;
   $('loading').hidden = false;
   $('error').hidden = true;
@@ -1233,7 +1248,7 @@ $('refresh').addEventListener('click', function(){ load(true); });
 /* Si tornes a la pàgina després d'una bona estona, torna a llegir el full.
    No cal res més: el full només es toca després de cada regata. */
 document.addEventListener('visibilitychange', function(){
-  if (!document.hidden && state.last && Date.now() - state.last > 15 * 60 * 1000) load(true);
+  if (!document.hidden && DOC && state.last && Date.now() - state.last > 15 * 60 * 1000) load(true);
 });
 
 readHash();
