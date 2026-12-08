@@ -351,6 +351,38 @@ footer{
 }
 footer a{ color:rgba(255,183,77,0.7); }
 
+/* ===== Selector de temporada ===== */
+.band-season{ background:linear-gradient(180deg, rgba(255,213,79,0.10), rgba(255,213,79,0) 100%); }
+.season-sw{ display:flex; gap:8px; }
+.sbtn{
+  flex:1; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  padding:10px 10px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.025) 100%);
+  color:rgba(255,255,255,0.5);
+  font-family:inherit; font-size:0.74em; font-weight:700; line-height:1.15;
+  text-align:center; transition:all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sbtn .si{ font-size:1.1em; line-height:1; }
+.sbtn.on{
+  background:linear-gradient(180deg, rgba(255,213,79,0.22), rgba(255,183,77,0.08));
+  color:var(--accent); border-color:rgba(255,183,77,0.5); font-weight:800;
+}
+.sbtn:not(.on):hover{ background:rgba(255,255,255,0.09); color:rgba(255,255,255,0.7); }
+.sbtn:active{ transform:scale(0.97); }
+.archive-badge{
+  display:inline-block; padding:1px 6px; border-radius:5px; margin-left:4px;
+  background:rgba(255,183,77,0.2); font-size:0.78em; font-weight:800;
+  color:var(--accent); letter-spacing:0.3px;
+}
+.archive-banner{
+  display:flex; align-items:center; gap:8px;
+  padding:10px 13px; border-radius:11px; margin-bottom:12px;
+  background:linear-gradient(135deg, rgba(255,183,77,0.14), rgba(255,183,77,0.04));
+  border:1px solid rgba(255,183,77,0.35);
+  color:var(--accent); font-size:0.74em; font-weight:700; line-height:1.35;
+}
+
 @media (min-width:640px){
   .classes{ grid-template-columns:repeat(4,1fr); }
   .gbtn{ font-size:0.84em; padding:13px 14px; }
@@ -378,8 +410,19 @@ footer a{ color:rgba(255,183,77,0.7); }
   <button class="iconbtn" id="refresh" title="Tornar a llegir el full del club"><span class="ri">&#10227;</span><span class="rl">Actualitzar</span></button>
 </header>
 
+<!-- Tall 0: temporada -->
+<div class="band band-season">
+  <div class="band-in">
+    <span class="band-lab">Temporada</span>
+    <div class="season-sw" id="seasonSw">
+      <button class="sbtn on" data-season="live"><span class="si">&#9881;</span>Temporada actual</button>
+      <button class="sbtn" data-season="2025-26"><span class="si">&#127942;</span>2025-2026<span class="archive-badge">final</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- Tall 1: quina vista -->
-<div class="band band-views">
+<div class="band band-views" id="viewsBand">
   <div class="band-in switch">
     <button class="gbtn on" data-view="cursa"><span class="gi">&#128197;</span>Resultats per cursa</button>
     <button class="gbtn" data-view="general"><span class="gi">&#127942;</span>Classificació general</button>
@@ -446,6 +489,96 @@ footer a{ color:rgba(255,183,77,0.7); }
 var DOC = '1ldFW3F_l3Z95Swo9OgbmKb0KsJlXRCCN';
 var SHEET_URL = 'https://docs.google.com/spreadsheets/d/' + DOC + '/export?format=csv&gid=';
 
+/* ========== ARXIU TEMPORADA 2025-2026 (classificació final) ========== */
+var ARCHIVE = {
+  season: '2025-26',
+  senior: {
+    season:'2025-26', races:[], dns:0, descartes:19, valides:20,
+    boats:[
+      {pos:1,pts:58,emb:'ERASMUS',pat:'Yannick MARQUEZ',vel:'171/3274/3374/3130',tri:'',title:'ERASMUS',sub:'Yannick MARQUEZ',res:[]},
+      {pos:2,pts:85,emb:'sMARC',pat:'Marc SERRA',vel:'75/3284',tri:'',title:'sMARC',sub:'Marc SERRA',res:[]},
+      {pos:3,pts:122,emb:'U=m2g',pat:'Oriol CASTELLÀ',vel:'13/3147/49',tri:'',title:'U=m2g',sub:'Oriol CASTELLÀ',res:[]},
+      {pos:4,pts:124,emb:'NEMBEDOS',pat:'Oriol PUIG',vel:'6/12/73/3326',tri:'',title:'NEMBEDOS',sub:'Oriol PUIG',res:[]},
+      {pos:5,pts:131,emb:'LLUCIFER',pat:'Joan Lluís ROYO',vel:'3320',tri:'',title:'LLUCIFER',sub:'Joan Lluís ROYO',res:[]},
+      {pos:6,pts:139,emb:'BETO',pat:'Lluís Albert BONALS',vel:'3350',tri:'',title:'BETO',sub:'Lluís Albert BONALS',res:[]},
+      {pos:7,pts:162,emb:'XIMO',pat:'Domingo ALAÑA',vel:'49/3224',tri:'',title:'XIMO',sub:'Domingo ALAÑA',res:[]},
+      {pos:8,pts:186,emb:'PATUFET',pat:'Josep María ROBERT',vel:'14/3327',tri:'',title:'PATUFET',sub:'Josep María ROBERT',res:[]},
+      {pos:9,pts:217,emb:'FAVARITX',pat:'Agusti LUENGO',vel:'3398',tri:'',title:'FAVARITX',sub:'Agusti LUENGO',res:[]},
+      {pos:10,pts:265,emb:'PRECIOSSO',pat:'Julian VINUE',vel:'3253/3075/2343/13',tri:'',title:'PRECIOSSO',sub:'Julian VINUE',res:[]},
+      {pos:11,pts:270,emb:'BERNIX',pat:'Bernd WUNDERLING',vel:'3274/3253',tri:'',title:'BERNIX',sub:'Bernd WUNDERLING',res:[]},
+      {pos:12,pts:286,emb:'MONSTRUO',pat:'Edu PRATS',vel:'2975/15/3234',tri:'',title:'MONSTRUO',sub:'Edu PRATS',res:[]},
+      {pos:13,pts:288,emb:'MUXERRILLO',pat:'Fernando BLASCO',vel:'3413/2110/3253',tri:'',title:'MUXERRILLO',sub:'Fernando BLASCO',res:[]},
+      {pos:14,pts:305,emb:'WI22',pat:'Charles GASTINE',vel:'2507/2374/13',tri:'',title:'WI22',sub:'Charles GASTINE',res:[]},
+      {pos:15,pts:311,emb:'COCULOCU',pat:'Jorge PRAT',vel:'3359',tri:'',title:'COCULOCU',sub:'Jorge PRAT',res:[]},
+      {pos:16,pts:333,emb:'XALANA',pat:'Elisenda VIVES',vel:'322/36',tri:'',title:'XALANA',sub:'Elisenda VIVES',res:[]},
+      {pos:17,pts:344,emb:'VIROT',pat:'Artur FONT',vel:'3060',tri:'',title:'VIROT',sub:'Artur FONT',res:[]},
+      {pos:18,pts:345,emb:'',pat:'Carles CAPA',vel:'2540',tri:'',title:'Carles CAPA',sub:'',res:[]},
+      {pos:19,pts:368,emb:'',pat:'Carlos DAVILA',vel:'50',tri:'',title:'Carlos DAVILA',sub:'',res:[]},
+      {pos:20,pts:389,emb:'CARPE DIEM',pat:'Alfred ROURA',vel:'2522',tri:'',title:'CARPE DIEM',sub:'Alfred ROURA',res:[]},
+      {pos:21,pts:398,emb:'AQUALATA',pat:'Marc CANALDA',vel:'2389/88',tri:'',title:'AQUALATA',sub:'Marc CANALDA',res:[]},
+      {pos:22,pts:399,emb:'CORRI CORRI',pat:'David PEREZ',vel:'3206',tri:'',title:'CORRI CORRI',sub:'David PEREZ',res:[]},
+      {pos:23,pts:405,emb:'CUARENTON',pat:'Daniel ZALBA',vel:'75/198',tri:'',title:'CUARENTON',sub:'Daniel ZALBA',res:[]},
+      {pos:24,pts:422,emb:'VERDI',pat:'Xavi ROIG',vel:'3198/3228',tri:'',title:'VERDI',sub:'Xavi ROIG',res:[]},
+      {pos:25,pts:428,emb:'RICKY',pat:'Ricard PLAZA',vel:'3209/234',tri:'',title:'RICKY',sub:'Ricard PLAZA',res:[]},
+      {pos:26,pts:428,emb:'TREMENDO',pat:'Hugues DE MONTARD',vel:'007/2913',tri:'',title:'TREMENDO',sub:'Hugues DE MONTARD',res:[]},
+      {pos:27,pts:431,emb:'SILVERLLOP',pat:'Jaume LLOBET',vel:'117/3417',tri:'',title:'SILVERLLOP',sub:'Jaume LLOBET',res:[]},
+      {pos:28,pts:451,emb:'DRAKKO',pat:'Josep Mª LLARGUES',vel:'45',tri:'',title:'DRAKKO',sub:'Josep Mª LLARGUES',res:[]},
+      {pos:29,pts:509,emb:'KOKE',pat:'Jorge PRAT (KOKE)',vel:'3197',tri:'',title:'KOKE',sub:'Jorge PRAT (KOKE)',res:[]},
+      {pos:30,pts:510,emb:'3372',pat:'Aleix MUNTÉ',vel:'1',tri:'',title:'3372',sub:'Aleix MUNTÉ',res:[]},
+      {pos:31,pts:517,emb:'CHIQUILLO',pat:'Oriol CASALS',vel:'3006/1982',tri:'',title:'CHIQUILLO',sub:'Oriol CASALS',res:[]},
+      {pos:32,pts:520,emb:'MARCOS / GIRAT',pat:'Marcos COMAMALA',vel:'4/39/2734',tri:'',title:'MARCOS / GIRAT',sub:'Marcos COMAMALA',res:[]},
+      {pos:33,pts:537,emb:'AL VENT',pat:'José MOSQUERA (PEPIN)',vel:'3112',tri:'',title:'AL VENT',sub:'José MOSQUERA (PEPIN)',res:[]},
+      {pos:34,pts:559,emb:'XEPIS III',pat:'Josep TARAFA',vel:'3199',tri:'',title:'XEPIS III',sub:'Josep TARAFA',res:[]},
+      {pos:35,pts:568,emb:'HejHej!',pat:'Cristian VILAR',vel:'2645',tri:'',title:'HejHej!',sub:'Cristian VILAR',res:[]},
+      {pos:36,pts:570,emb:'VERMUT',pat:'Gabor NUBIOLA',vel:'2472',tri:'',title:'VERMUT',sub:'Gabor NUBIOLA',res:[]},
+      {pos:37,pts:571,emb:'',pat:'Lluc VINUE',vel:'2899',tri:'',title:'Lluc VINUE',sub:'',res:[]},
+      {pos:38,pts:572,emb:'',pat:'Jan HEUNNICK',vel:'62',tri:'',title:'Jan HEUNNICK',sub:'',res:[]},
+      {pos:39,pts:580,emb:'NU',pat:'Gerard Oferil',vel:'2600',tri:'',title:'NU',sub:'Gerard Oferil',res:[]},
+      {pos:40,pts:600,emb:'CARPE DIEM',pat:'Juan ROURA',vel:'2522',tri:'',title:'CARPE DIEM',sub:'Juan ROURA',res:[]},
+      {pos:41,pts:600,emb:'TRANQUIL',pat:'Jan LÁZARO',vel:'3016',tri:'',title:'TRANQUIL',sub:'Jan LÁZARO',res:[]},
+      {pos:42,pts:600,emb:'PERSIFAL',pat:'Florencio ALMUNIA',vel:'2891/46',tri:'',title:'PERSIFAL',sub:'Florencio ALMUNIA',res:[]},
+      {pos:43,pts:600,emb:'KOKO',pat:'Nicolas FRADERA',vel:'2706',tri:'',title:'KOKO',sub:'Nicolas FRADERA',res:[]}
+    ]
+  },
+  cata: {
+    season:'2025-26', races:[], dns:0, descartes:7, valides:7,
+    boats:[
+      {pos:1,pts:8,emb:'Class A',pat:'IVAN GARCIA',vel:'ESP 2',tri:'',title:'IVAN GARCIA',sub:'Class A',res:[]},
+      {pos:2,pts:12,emb:'Class A',pat:'CRISTIAN MONTALBO',vel:'992',tri:'',title:'CRISTIAN MONTALBO',sub:'Class A',res:[]},
+      {pos:3,pts:16,emb:'Class A',pat:'FRANK KRUMBIEGEL',vel:'75/923/9902',tri:'',title:'FRANK KRUMBIEGEL',sub:'Class A',res:[]},
+      {pos:4,pts:21,emb:'Class A',pat:'ALBERT MASIP',vel:'87/493',tri:'',title:'ALBERT MASIP',sub:'Class A',res:[]},
+      {pos:5,pts:52,emb:'iCat',pat:'ALBERT GIRONES',vel:'14',tri:'',title:'ALBERT GIRONES',sub:'iCat',res:[]},
+      {pos:6,pts:60,emb:'Hobie FOX',pat:'JAIME RECASENS / PATRICIA G.',vel:'142/777',tri:'PATRICIA G.',title:'JAIME RECASENS / PATRICIA G.',sub:'Hobie FOX',res:[]},
+      {pos:7,pts:65,emb:'Class A',pat:'DAVID MARTINEZ',vel:'10',tri:'',title:'DAVID MARTINEZ',sub:'Class A',res:[]},
+      {pos:8,pts:74,emb:'Class A',pat:'JOERG',vel:'2012',tri:'',title:'JOERG',sub:'Class A',res:[]},
+      {pos:9,pts:86,emb:'TopCat',pat:'TONO ROCA / ANNETTE H.',vel:'1192',tri:'',title:'TONO ROCA / ANNETTE H.',sub:'TopCat',res:[]},
+      {pos:10,pts:94,emb:'FX-ONE',pat:'ALEX LAGO',vel:'314/658',tri:'',title:'ALEX LAGO',sub:'FX-ONE',res:[]},
+      {pos:11,pts:105,emb:'FX-ONE',pat:'EDGAR CASAS',vel:'496',tri:'',title:'EDGAR CASAS',sub:'FX-ONE',res:[]},
+      {pos:12,pts:105,emb:'FX-ONE',pat:'ELIAS DE BOTTON',vel:'196',tri:'',title:'ELIAS DE BOTTON',sub:'FX-ONE',res:[]}
+    ]
+  },
+  mono: {
+    season:'2025-26', races:[], dns:0, descartes:10, valides:11,
+    boats:[
+      {pos:1,pts:11,emb:'Laser',pat:'Santi Conde',vel:'157648/192397/159648',tri:'',title:'Santi Conde',sub:'Laser',res:[]},
+      {pos:2,pts:15,emb:'Laser',pat:'Silvia Palà',vel:'189281',tri:'',title:'Silvia Palà',sub:'Laser',res:[]},
+      {pos:3,pts:81,emb:'Laser',pat:'Albert Masip',vel:'21616',tri:'',title:'Albert Masip',sub:'Laser',res:[]},
+      {pos:4,pts:81,emb:'Laser-SQUITX',pat:'Josep Casanovas',vel:'165786',tri:'',title:'Josep Casanovas',sub:'Laser-SQUITX',res:[]},
+      {pos:5,pts:88,emb:'Laser',pat:'Katrin Naumann',vel:'193160',tri:'',title:'Katrin Naumann',sub:'Laser',res:[]}
+    ]
+  },
+  junior: {
+    season:'2025-2026', races:[], dns:0, descartes:0, valides:1,
+    boats:[
+      {pos:1,pts:1,emb:'',pat:'Lluc VINUE',vel:'',tri:'',title:'Lluc VINUE',sub:'',res:[]},
+      {pos:2,pts:2,emb:'',pat:'Laia SALDAÑA',vel:'',tri:'',title:'Laia SALDAÑA',sub:'',res:[]},
+      {pos:3,pts:8,emb:'AR-MEN',pat:'Aleix MUNTÉ',vel:'135',tri:'',title:'Aleix MUNTÉ',sub:'AR-MEN',res:[]},
+      {pos:4,pts:8,emb:'',pat:'Nicolas NUBIOLA',vel:'',tri:'',title:'Nicolas NUBIOLA',sub:'',res:[]}
+    ]
+  }
+};
+var ARCHIVE_NPROVES = { senior:39, cata:14, mono:21, junior:1 };
+
 var CLASSES = [
   { key:'senior', gid:'1487945097', tab:'Patí SENIOR', label:'Patí Sènior', color:'#ffb74d' },
   { key:'cata',   gid:'1269621992', tab:'CATA',        label:'Catamarà',    color:'#4fc3f7' },
@@ -456,21 +589,24 @@ var CLASSES = [
 var MESOS = { gen:1, ene:1, jan:1, feb:2, mar:3, abr:4, apr:4, mai:5, may:5, jun:6,
               jul:7, ago:8, aug:8, set:9, sep:9, oct:10, nov:11, des:12, dic:12, dec:12 };
 
-var state = { cls:0, view:'cursa', race:0, raceAuto:true, data:{}, open:null, last:0, loading:false };
+var state = { cls:0, view:'cursa', race:0, raceAuto:true, data:{}, open:null, last:0, loading:false, season:'live' };
 
-/* ---------- estat a l'URL (#classe/vista/prova) ---------- */
+/* ---------- estat a l'URL (#temporada/classe/vista/prova) ---------- */
 function writeHash(){
-  var h = CLASSES[state.cls].key + '/' + state.view +
-          (state.view === 'cursa' ? '/' + (state.race + 1) : '');
+  var prefix = state.season !== 'live' ? state.season + '/' : '';
+  var h = prefix + CLASSES[state.cls].key + '/' + state.view +
+          (state.view === 'cursa' && state.season === 'live' ? '/' + (state.race + 1) : '');
   try {
     if (location.hash.substring(1) !== h) history.replaceState(null, '', '#' + h);
-  } catch (e) { /* si el navegador no deixa tocar l'historial, tant se val */ }
+  } catch (e) {}
 }
 function readHash(){
   var p = decodeURIComponent(location.hash.substring(1)).split('/');
-  for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].key === p[0]) state.cls = i;
-  if (p[1] === 'cursa' || p[1] === 'general') state.view = p[1];
-  var n = parseInt(p[2], 10);
+  var off = 0;
+  if (p[0] === '2025-26'){ state.season = '2025-26'; off = 1; }
+  for (var i = 0; i < CLASSES.length; i++) if (CLASSES[i].key === p[off]) state.cls = i;
+  if (p[off+1] === 'cursa' || p[off+1] === 'general') state.view = p[off+1];
+  var n = parseInt(p[off+2], 10);
   if (isFinite(n) && n > 0){ state.race = n - 1; state.raceAuto = false; }
 }
 
@@ -749,7 +885,7 @@ function load(force){
 /* ---------- pintat ---------- */
 function renderTabs(){
   $('classTabs').innerHTML = CLASSES.map(function(cl, i){
-    var d = state.data[cl.key];
+    var d = state.season === '2025-26' ? (ARCHIVE[cl.key] || null) : state.data[cl.key];
     var n = d ? d.boats.length : 0;
     return '<div class="ctab' + (i === state.cls ? ' on' : '') + '" data-i="' + i + '"' +
            (d ? '' : ' style="opacity:.35"') + '>' +
@@ -785,16 +921,39 @@ function resultKind(v, race, dns){
   return 'pos';
 }
 
+function getActiveData(){
+  if (state.season === '2025-26') return ARCHIVE[CLASSES[state.cls].key] || null;
+  return state.data[CLASSES[state.cls].key];
+}
+
+function renderSeasonTabs(){
+  var btns = document.querySelectorAll('#seasonSw .sbtn');
+  for (var i = 0; i < btns.length; i++)
+    btns[i].classList.toggle('on', btns[i].getAttribute('data-season') === state.season);
+}
+
 function render(){
-  if (state.loading) return;
-  var d = state.data[CLASSES[state.cls].key];
+  if (state.loading && state.season === 'live') return;
+  var isArchive = state.season !== 'live';
+  var d = getActiveData();
   var i, btns = document.querySelectorAll('.gbtn');
+
+  if (isArchive) state.view = 'general';
   for (i = 0; i < btns.length; i++)
     btns[i].classList.toggle('on', btns[i].getAttribute('data-view') === state.view);
+  $('viewsBand').hidden = isArchive;
 
   $('loading').hidden = true;
   $('viewGeneral').hidden = (state.view !== 'general');
   $('viewCursa').hidden = (state.view !== 'cursa');
+
+  if (isArchive){
+    $('season').textContent = 'Temporada ' + ARCHIVE.season + ' · Classificació final';
+    $('refresh').hidden = true;
+  } else {
+    $('refresh').hidden = false;
+  }
+
   if (!d){
     $('kpiBand').hidden = true;
     $('error').hidden = false;
@@ -810,9 +969,11 @@ function render(){
 
 /* Tall de KPIs: sempre visible, sigui quina sigui la vista */
 function renderKpis(d){
+  var nProves = d.races.length;
+  if (state.season === '2025-26') nProves = ARCHIVE_NPROVES[CLASSES[state.cls].key] || nProves;
   var k = [
     { n:d.boats.length, l:'embarcacions' },
-    { n:d.races.length, l:'proves fetes' }
+    { n:nProves, l:'proves fetes' }
   ];
   if (d.valides !== null) k.push({ n:d.valides, l:'proves vàlides' });
   if (d.descartes !== null) k.push({ n:d.descartes, l:'descartes' });
@@ -824,6 +985,7 @@ function renderKpis(d){
 }
 
 function renderGeneral(d){
+  var isArchive = state.season !== 'live';
   var medals = ['&#129351;', '&#129352;', '&#129353;'];
   $('podium').innerHTML = d.boats.slice(0,3).map(function(b, i){
     return '<div class="pod p' + (i+1) + '">' +
@@ -833,6 +995,9 @@ function renderGeneral(d){
       '<div class="pts">' + (b.pts === null ? '—' : b.pts) + '<small>pts</small></div>' +
       '</div>';
   }).join('');
+
+  var hintEl = document.querySelector('.hint-tap');
+  if (hintEl) hintEl.hidden = isArchive;
 
   paintGeneralList(d, $('filter').value);
 }
@@ -852,7 +1017,7 @@ function paintGeneralList(d, q){
       '<div class="side"><div class="v">' + (b.pts === null ? '—' : b.pts) + '</div><div class="l">punts</div></div>' +
       '<div class="caret">&rsaquo;</div>' +
     '</div>';
-    if (state.open === idx) html += detailHTML(d, b);
+    if (state.open === idx) html += (state.season !== 'live' ? archiveDetailHTML(b) : detailHTML(d, b));
   });
   if (!shown) html = '<div class="msg">Cap resultat per a &laquo;' + esc(q) + '&raquo;</div>';
   $('genList').innerHTML = html;
@@ -878,6 +1043,17 @@ function detailHTML(d, b){
   return '<div class="detail"><div class="dh">Resultat prova a prova</div>' +
          '<div class="res-grid">' + cells + '</div>' +
          '<div class="res-legend">&#128204; <span class="rpos">Posició d\'arribada</span> <span class="rtot">/ Nº participants</span></div>' +
+         '</div>';
+}
+
+function archiveDetailHTML(b){
+  var parts = [];
+  if (b.vel) parts.push('<span style="color:rgba(255,255,255,0.5)">Vela nº ' + esc(b.vel) + '</span>');
+  if (b.tri) parts.push('<span style="color:rgba(255,255,255,0.5)">Tripulant: ' + esc(b.tri) + '</span>');
+  parts.push('<span style="color:var(--accent);font-weight:800">Posició final: ' + b.pos + 'a</span>');
+  parts.push('<span style="color:var(--accent)">Punts: ' + (b.pts === null ? '—' : b.pts) + '</span>');
+  return '<div class="detail"><div class="dh">Classificació final temporada 2025-2026</div>' +
+         '<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:0.76em">' + parts.join('<span style="color:rgba(255,255,255,0.2)"> · </span>') + '</div>' +
          '</div>';
 }
 
@@ -981,6 +1157,29 @@ function renderRaceView(d){
 }
 
 /* ---------- esdeveniments ---------- */
+/* ---------- canvi de temporada ---------- */
+$('seasonSw').addEventListener('click', function(e){
+  var t = e.target.closest('.sbtn');
+  if (!t) return;
+  var s = t.dataset.season;
+  if (s === state.season) return;
+  state.season = s;
+  state.open = null;
+  $('filter').value = '';
+  renderSeasonTabs();
+  if (s === 'live'){
+    var sd = null;
+    for (var i = 0; i < CLASSES.length && !sd; i++){
+      var dd = state.data[CLASSES[i].key];
+      if (dd && dd.season) sd = dd.season;
+    }
+    $('season').textContent = sd ? 'Temporada ' + sd : '';
+    if (!state.data[CLASSES[state.cls].key]) load(false); else { renderTabs(); render(); }
+  } else {
+    renderTabs(); render();
+  }
+});
+
 $('classTabs').addEventListener('click', function(e){
   var t = e.target.closest('.ctab');
   if (!t) return;
@@ -1002,12 +1201,12 @@ $('genList').addEventListener('click', function(e){
   if (!r) return;
   var i = parseInt(r.dataset.b, 10);
   state.open = (state.open === i) ? null : i;
-  paintGeneralList(state.data[CLASSES[state.cls].key], $('filter').value);
+  paintGeneralList(getActiveData(), $('filter').value);
 });
 
 $('filter').addEventListener('input', function(){
   state.open = null;
-  paintGeneralList(state.data[CLASSES[state.cls].key], this.value);
+  paintGeneralList(getActiveData(), this.value);
 });
 
 $('raceSel').addEventListener('change', function(){
@@ -1038,7 +1237,14 @@ document.addEventListener('visibilitychange', function(){
 });
 
 readHash();
-load(false);
+renderSeasonTabs();
+if (state.season === '2025-26'){
+  $('loading').hidden = true;
+  renderTabs();
+  render();
+} else {
+  load(false);
+}
 })();
 </script>
 </body>
