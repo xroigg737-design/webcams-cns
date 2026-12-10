@@ -62,8 +62,9 @@ Pàgina independent que mostra la classificació de Regularitat del CNS.
   `var DOC = '<id>';`. Si `DOC` és buit, mostra missatge d'espera vermell parpellejant.
   Per connectar una nova temporada, posar l'ID del full a `DOC` i els `gid` de cada
   pestanya a l'array `CLASSES`.
-- **Google Sheet 2025-26** (ja arxivat): `1ldFW3F_l3Z95Swo9OgbmKb0KsJlXRCCN`
+- **Google Sheet 2026-27** (en viu): `10wwjgh3NBs02v-5tfA86iYxTce3zVAlX`
   - gids: Sènior=1487945097, Cata=1269621992, Mono=1109405437, Júnior=7154635
+- **Google Sheet 2025-26** (arxivat): `1ldFW3F_l3Z95Swo9OgbmKb0KsJlXRCCN`
 - **Cache del service worker**: `regu.html` es serveix des de cache (stale-while-revalidate).
   Per forçar actualització a l'iPhone: `regu.html?reset`.
 
