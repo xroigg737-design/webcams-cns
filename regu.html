@@ -777,9 +777,12 @@ function parseSheet(txt){
     return l && l.c > 0 ? num(cell(l.r, l.c - 1)) : null;
   };
 
+  var desc = left('Descartes');
+  var nVal = races.length - (desc || 0);
+
   return {
     season: season, races: races, boats: boats, dns: dns,
-    descartes: left('Descartes'), valides: left('Proves vàlides')
+    descartes: desc, valides: nVal > 0 ? nVal : null
   };
 }
 
