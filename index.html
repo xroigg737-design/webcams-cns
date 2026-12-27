@@ -1255,6 +1255,53 @@
         .video-btn:hover { background: rgba(255,183,77,0.2); border-color: rgba(255,183,77,0.5); transform: translateY(-1px); }
         .video-btn:active { transform: scale(0.97); }
         .video-btn-icon { font-size: 1.1em; }
+
+        /* Subsecció Apunts i Vídeos */
+        .apunts-panel {
+            display: none; padding: 12px;
+        }
+        .apunts-panel.obert { display: block; animation: obreSeccio 0.28s ease; }
+        .apunts-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        @media (max-width: 480px) { .apunts-grid { grid-template-columns: 1fr; } }
+        .apunts-bloc {
+            border-radius: 14px; padding: 16px;
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        }
+        .apunts-bloc-title {
+            font-size: 1em; font-weight: 800; margin: 0 0 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .apunts-bloc-title .ab-icon {
+            font-size: 1.3em; line-height: 1;
+        }
+        .apunts-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 14px; border-radius: 10px; margin-bottom: 8px;
+            background: rgba(255,183,77,0.08); border: 1px solid rgba(255,183,77,0.2);
+            color: #ffb74d; text-decoration: none; font-size: 0.82em; font-weight: 600;
+            transition: all 0.2s ease; cursor: pointer;
+        }
+        .apunts-link:last-child { margin-bottom: 0; }
+        .apunts-link:hover { background: rgba(255,183,77,0.18); border-color: rgba(255,183,77,0.4); transform: translateY(-1px); }
+        .apunts-link:active { transform: scale(0.97); }
+        .apunts-link .al-icon { font-size: 1.2em; flex-shrink: 0; }
+        .apunts-link .al-text { flex: 1; }
+        .apunts-link .al-arrow { opacity: 0.5; font-size: 0.9em; }
+        .apunts-proximament {
+            padding: 20px 14px; text-align: center;
+            color: rgba(255,255,255,0.35); font-size: 0.85em; font-style: italic;
+        }
+        .apunts-tornar {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin: 12px 12px 0; padding: 8px 14px; border-radius: 10px;
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6); font-size: 0.78em; font-weight: 600;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .apunts-tornar:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
         .video-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.92); z-index: 10000;
@@ -2090,7 +2137,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.33<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.34<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2774,11 +2821,11 @@
                 <span class="category-title title-regata">Regates</span>
             </div>
             <hr class="category-line line-regata">
-            <div class="cards category-cards">
+            <div class="cards category-cards" id="regates-cards">
                 <a class="card" href="regu.html">
                     <img class="card-img" src="img/regu.jpg" alt="Patins catalans a la platja de Sitges" loading="lazy">
                     <div class="card-body">
-                        <div class="card-name">Regu</div>
+                        <div class="card-name">Classificació Regu</div>
                         <div class="card-desc">Classificació i resultats per cursa</div>
                         <span class="card-badge badge-regata">Dashboard</span>
                     </div>
@@ -2800,22 +2847,46 @@
                         <span class="card-badge badge-regata">estela.co</span>
                     </div>
                 </a>
-                <a class="card" href="https://www.fav.es/wp-content/uploads/2024/12/WS-RRS-2025-2028-ESP-Web-WS-Ene-2025_publicada.pdf">
-                    <img class="card-img" src="img/regates-image.jpg" alt="Reglament de regates" loading="lazy">
+                <a class="card" href="#" onclick="obreApunts();return false" id="card-apunts">
+                    <img class="card-img" src="img/regates-image.jpg" alt="Apunts i vídeos de regates" loading="lazy">
                     <div class="card-body">
-                        <div class="card-name">Reglament de Regates</div>
-                        <div class="card-desc">RRS 2025-2028</div>
-                        <span class="card-badge badge-regata">PDF</span>
+                        <div class="card-name">Apunts i Vídeos</div>
+                        <div class="card-desc">Reglament, regles i formació</div>
+                        <span class="card-badge badge-regata">Aprèn</span>
                     </div>
                 </a>
             </div>
-            <div class="video-buttons" style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-                <button class="video-btn" onclick="openVideoOverlay('video/regles-regates-ca.mp4')">
-                    <span class="video-btn-icon">&#9654;</span> 10 Regles Basiques
-                </button>
-                <button class="video-btn" onclick="openVideoOverlay('video/regla11-mateix-bord-solape.mp4')">
-                    <span class="video-btn-icon">&#9654;</span> Regla 11 - Mateix bord amb solape
-                </button>
+            <!-- Subsecció Apunts i Vídeos -->
+            <div class="apunts-panel" id="apunts-panel">
+                <button class="apunts-tornar" onclick="tancaApunts()">&#8249; Totes les opcions</button>
+                <div class="apunts-grid" style="margin-top:12px">
+                    <div class="apunts-bloc">
+                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#128214;</span> Reglament</h3>
+                        <a class="apunts-link" href="https://www.fav.es/wp-content/uploads/2024/12/WS-RRS-2025-2028-ESP-Web-WS-Ene-2025_publicada.pdf" target="_blank" rel="noopener">
+                            <span class="al-icon">&#128196;</span>
+                            <span class="al-text">Reglament RRS 2025-2028</span>
+                            <span class="al-arrow">&#8250;</span>
+                        </a>
+                        <button class="apunts-link" onclick="openVideoOverlay('video/regles-regates-ca.mp4')">
+                            <span class="al-icon">&#9654;</span>
+                            <span class="al-text">10 Regles Bàsiques</span>
+                            <span class="al-arrow">&#8250;</span>
+                        </button>
+                        <button class="apunts-link" onclick="openVideoOverlay('video/regla11-mateix-bord-solape.mp4')">
+                            <span class="al-icon">&#9654;</span>
+                            <span class="al-text">Regla 11 - Mateix bord amb solape</span>
+                            <span class="al-arrow">&#8250;</span>
+                        </button>
+                    </div>
+                    <div class="apunts-bloc">
+                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#127891;</span> Apunts</h3>
+                        <div class="apunts-bloc" style="border:1px dashed rgba(255,255,255,0.15);background:transparent;text-align:center;padding:20px">
+                            <div style="font-size:1.6em;margin-bottom:8px;opacity:0.4">&#9997;</div>
+                            <div style="font-weight:700;margin-bottom:4px;color:rgba(255,255,255,0.5)">Clínic d'Oriol Castellà</div>
+                            <div class="apunts-proximament">Pròximament...</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -5311,6 +5382,17 @@ function closeVideoOverlay() {
 document.getElementById('videoOverlay').addEventListener('click', function(e) {
     if (e.target === this) closeVideoOverlay();
 });
+
+function obreApunts() {
+    document.getElementById('regates-cards').style.display = 'none';
+    var p = document.getElementById('apunts-panel');
+    p.classList.add('obert');
+    p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function tancaApunts() {
+    document.getElementById('apunts-panel').classList.remove('obert');
+    document.getElementById('regates-cards').style.display = '';
+}
 </script>
 
 <script>
