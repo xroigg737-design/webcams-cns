@@ -2137,7 +2137,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.37<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.38<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2847,7 +2847,7 @@
                         <span class="card-badge badge-regata">Aprèn</span>
                     </div>
                 </a>
-                <a class="card" href="simulador.html">
+                <a class="card" href="#" onclick="obreSimulador();return false" id="card-simulador">
                     <div class="card-icon-placeholder" style="background:linear-gradient(135deg,#082a3a 0%,#0c5970 100%)">&#9961;</div>
                     <div class="card-body">
                         <div class="card-name">Simulador Patí</div>
@@ -2893,6 +2893,33 @@
                             <div style="font-weight:700;margin-bottom:4px;color:rgba(255,255,255,0.5)">Clínic d'Oriol Castellà</div>
                             <div class="apunts-proximament">Pròximament...</div>
                         </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Subsecció Simulador Patí -->
+            <div class="apunts-panel" id="simulador-panel">
+                <button class="apunts-tornar" onclick="tancaSimulador()">&#8249; Totes les opcions</button>
+                <div class="apunts-grid" style="margin-top:12px">
+                    <div class="apunts-bloc">
+                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#9961;</span> Simulador</h3>
+                        <a class="apunts-link" href="simulador.html">
+                            <span class="al-icon">&#127918;</span>
+                            <span class="al-text">Obrir Simulador</span>
+                            <span class="al-arrow">&#8250;</span>
+                        </a>
+                    </div>
+                    <div class="apunts-bloc">
+                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#128214;</span> Manual d'usuari</h3>
+                        <a class="apunts-link" href="#" style="opacity:0.45;pointer-events:none">
+                            <span class="al-icon">&#128196;</span>
+                            <span class="al-text">Manual (PDF)</span>
+                            <span class="al-arrow" style="font-style:italic;font-size:0.8em;opacity:0.7">pròximament</span>
+                        </a>
+                        <button class="apunts-link" style="opacity:0.45;pointer-events:none">
+                            <span class="al-icon">&#9654;</span>
+                            <span class="al-text">Vídeo tutorial</span>
+                            <span class="al-arrow" style="font-style:italic;font-size:0.8em;opacity:0.7">pròximament</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -5399,6 +5426,16 @@ function obreApunts() {
 }
 function tancaApunts() {
     document.getElementById('apunts-panel').classList.remove('obert');
+    document.getElementById('regates-cards').style.display = '';
+}
+function obreSimulador() {
+    document.getElementById('regates-cards').style.display = 'none';
+    var p = document.getElementById('simulador-panel');
+    p.classList.add('obert');
+    p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function tancaSimulador() {
+    document.getElementById('simulador-panel').classList.remove('obert');
     document.getElementById('regates-cards').style.display = '';
 }
 </script>
