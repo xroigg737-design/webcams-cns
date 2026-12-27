@@ -1256,59 +1256,100 @@
         .video-btn:active { transform: scale(0.97); }
         .video-btn-icon { font-size: 1.1em; }
 
-        /* Botó Simulador amb glow */
-        .sim-launch {
-            display: flex; align-items: center; gap: 12px;
-            padding: 14px 18px; border-radius: 12px; margin-bottom: 8px;
-            background: linear-gradient(135deg, #0c5970, #0a7c8f);
-            border: 1px solid #3dd8d8; color: #fff;
-            text-decoration: none; font-size: 0.95em; font-weight: 800;
-            letter-spacing: 0.5px; cursor: pointer;
-            transition: all 0.3s ease; position: relative; overflow: hidden;
-            animation: simGlow 2s ease-in-out infinite;
+        /* Simulador submenú — items visuals */
+        .sim-items {
+            display: flex; flex-direction: column; gap: 14px;
+            padding: 16px; max-width: 420px; margin: 0 auto;
         }
-        .sim-launch:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(61,216,216,0.4); }
-        .sim-launch:active { transform: scale(0.97); }
-        .sim-launch .sl-icon { font-size: 1.5em; }
-        .sim-launch .sl-arrow { margin-left: auto; font-size: 1.2em; animation: slArrow 1.2s ease-in-out infinite; }
-        @keyframes simGlow {
-            0%, 100% { box-shadow: 0 0 8px rgba(61,216,216,0.2), 0 0 0 rgba(61,216,216,0); border-color: #3dd8d8; }
-            50% { box-shadow: 0 0 16px rgba(61,216,216,0.5), 0 0 30px rgba(61,216,216,0.15); border-color: #7aeaea; }
-        }
-        @keyframes slArrow {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(5px); }
-        }
-        /* Botons manual amb icona animada */
-        .manual-btn {
-            display: flex; align-items: center; gap: 12px;
-            padding: 12px 16px; border-radius: 11px; margin-bottom: 8px;
-            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-            color: rgba(255,255,255,0.45); text-decoration: none;
-            font-size: 0.85em; font-weight: 700; cursor: default;
+        /* Botó START simulador */
+        .sim-start {
+            display: flex; align-items: center; gap: 16px;
+            padding: 0; border-radius: 16px; overflow: hidden;
+            background: linear-gradient(135deg, #0a3d52, #0c5970);
+            border: 2px solid #2ec4c4; color: #fff;
+            text-decoration: none; cursor: pointer;
             transition: all 0.3s ease; position: relative;
+            animation: startGlow 2.5s ease-in-out infinite;
         }
-        .manual-btn .mb-icon {
-            width: 32px; height: 32px; border-radius: 8px;
-            display: grid; place-items: center; font-size: 1.3em; flex-shrink: 0;
+        .sim-start:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(46,196,196,0.45); }
+        .sim-start:active { transform: scale(0.97); }
+        .sim-start-visual {
+            width: 80px; height: 80px; flex-shrink: 0;
+            background: radial-gradient(circle at 40% 40%, #1affe0, #0ab89e 40%, #064d44 80%);
+            display: grid; place-items: center; position: relative;
         }
-        .manual-btn .mb-icon-pdf {
-            background: linear-gradient(135deg, rgba(239,83,80,0.2), rgba(239,83,80,0.08));
-            color: #ef5350; animation: iconPulse 3s ease-in-out infinite;
+        .sim-start-visual::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.35) 0%, transparent 60%);
         }
-        .manual-btn .mb-icon-video {
-            background: linear-gradient(135deg, rgba(79,195,247,0.2), rgba(79,195,247,0.08));
-            color: #4fc3f7; animation: iconPulse 3s ease-in-out infinite 0.5s;
+        .sim-start-play {
+            width: 0; height: 0; border-style: solid;
+            border-width: 14px 0 14px 24px;
+            border-color: transparent transparent transparent #fff;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            z-index: 1; animation: playBounce 2s ease-in-out infinite;
         }
-        .manual-btn .mb-text { flex: 1; }
-        .manual-btn .mb-tag {
-            font-size: 0.75em; font-style: italic; opacity: 0.6;
-            padding: 2px 8px; border-radius: 6px;
-            background: rgba(255,183,77,0.1); color: #ffb74d;
+        .sim-start-text {
+            flex: 1; padding: 14px 0;
         }
-        @keyframes iconPulse {
+        .sim-start-text b {
+            display: block; font-size: 1.1em; font-weight: 800; letter-spacing: 0.5px;
+        }
+        .sim-start-text span {
+            display: block; font-size: 0.72em; color: rgba(255,255,255,0.5); margin-top: 3px;
+        }
+        .sim-start-arrow {
+            font-size: 1.6em; padding-right: 18px; opacity: 0.7;
+            animation: arrowSlide 1.5s ease-in-out infinite;
+        }
+        @keyframes startGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(46,196,196,0.15); border-color: #2ec4c4; }
+            50% { box-shadow: 0 0 22px rgba(46,196,196,0.5), 0 0 50px rgba(46,196,196,0.12); border-color: #7aeaea; }
+        }
+        @keyframes playBounce {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
+            50% { transform: scale(1.15); }
+        }
+        @keyframes arrowSlide {
+            0%, 100% { transform: translateX(0); opacity: 0.7; }
+            50% { transform: translateX(6px); opacity: 1; }
+        }
+        /* Cards manual PDF / Vídeo */
+        .sim-manual-card {
+            display: flex; align-items: center; gap: 14px;
+            padding: 12px 16px; border-radius: 14px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.4); text-decoration: none; cursor: default;
+        }
+        .sim-manual-icon {
+            width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+            display: grid; place-items: center; position: relative; overflow: hidden;
+        }
+        .sim-manual-icon::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 60%);
+        }
+        .sim-manual-icon.icon-pdf {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            box-shadow: 0 3px 10px rgba(231,76,60,0.3);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        .sim-manual-icon.icon-video {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            box-shadow: 0 3px 10px rgba(52,152,219,0.3);
+            animation: iconFloat 3s ease-in-out infinite 0.4s;
+        }
+        .sim-manual-icon svg { z-index: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
+        .sim-manual-text { flex: 1; }
+        .sim-manual-text b { display: block; font-size: 0.88em; font-weight: 700; color: rgba(255,255,255,0.5); }
+        .sim-manual-text span { display: block; font-size: 0.7em; color: rgba(255,255,255,0.3); margin-top: 2px; }
+        .sim-manual-tag {
+            font-size: 0.68em; font-weight: 700; padding: 3px 10px; border-radius: 8px;
+            background: rgba(255,183,77,0.12); color: #ffb74d; white-space: nowrap;
+        }
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
         }
 
         /* Subsecció Apunts i Vídeos */
@@ -2192,7 +2233,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.41<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.42<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2954,27 +2995,21 @@
             <!-- Subsecció Simulador Patí -->
             <div class="apunts-panel" id="simulador-panel">
                 <button class="apunts-tornar" onclick="tancaSimulador()">&#8249; Menú anterior</button>
-                <div class="apunts-grid" style="margin-top:12px">
-                    <div class="apunts-bloc">
-                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#9961;</span> Simulador</h3>
-                        <a class="sim-launch" href="simulador.html">
-                            <span class="sl-icon">&#127754;</span>
-                            Obrir Simulador
-                            <span class="sl-arrow">&#10140;</span>
-                        </a>
+                <div class="sim-items">
+                    <a class="sim-start" href="simulador.html">
+                        <div class="sim-start-visual"><div class="sim-start-play"></div></div>
+                        <div class="sim-start-text"><b>Obrir Simulador</b><span>Patí Català 0.53</span></div>
+                        <div class="sim-start-arrow">&#10140;</div>
+                    </a>
+                    <div class="sim-manual-card">
+                        <div class="sim-manual-icon icon-pdf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+                        <div class="sim-manual-text"><b>Manual d'usuari</b><span>Guia completa en PDF</span></div>
+                        <span class="sim-manual-tag">pròximament</span>
                     </div>
-                    <div class="apunts-bloc">
-                        <h3 class="apunts-bloc-title"><span class="ab-icon">&#128214;</span> Manual d'usuari</h3>
-                        <div class="manual-btn">
-                            <div class="mb-icon mb-icon-pdf">&#128213;</div>
-                            <span class="mb-text">Manual (PDF)</span>
-                            <span class="mb-tag">pròximament</span>
-                        </div>
-                        <div class="manual-btn">
-                            <div class="mb-icon mb-icon-video">&#9654;</div>
-                            <span class="mb-text">Vídeo tutorial</span>
-                            <span class="mb-tag">pròximament</span>
-                        </div>
+                    <div class="sim-manual-card">
+                        <div class="sim-manual-icon icon-video"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                        <div class="sim-manual-text"><b>Vídeo tutorial</b><span>Aprèn a navegar pas a pas</span></div>
+                        <span class="sim-manual-tag">pròximament</span>
                     </div>
                 </div>
             </div>
