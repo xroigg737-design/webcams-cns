@@ -8,7 +8,7 @@ const CACHE_NAME = 'avui-regu';   // estable: no s'esborra a cada versió public
 
 // Perquè la primera visita ja tingui les altres pantalles a punt.
 const PREPARAR = ['./', 'index.html', 'regu.html', 'cockpit.html',
-                  'manifest.json', 'favicon.ico'];
+                  'simulador.html', 'manifest.json', 'favicon.ico'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

@@ -2416,14 +2416,17 @@ try{if(sessionStorage.getItem('pati-reopen')){sessionStorage.removeItem('pati-re
 
 /* --- Pantalla completa al primer toc (Android/Chrome) --- */
 (function(){
+ if(window.navigator.standalone)return;
  let done=false;
  function goFull(){
   if(done)return;done=true;
-  const el=document.documentElement;
-  const rq=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;
-  if(rq)try{rq.call(el)}catch(_){}
+  const targets=[document.getElementById('app'),document.body,document.documentElement];
+  for(const el of targets){
+   const rq=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;
+   if(rq){try{rq.call(el,{navigationUI:'hide'})}catch(_){try{rq.call(el)}catch(_){}}break;}
+  }
  }
- ['pointerdown','touchstart'].forEach(e=>window.addEventListener(e,goFull,{once:true,passive:true}));
+ ['pointerdown','touchstart','click'].forEach(e=>window.addEventListener(e,goFull,{once:true}));
 })();
 
 /* --- Pantalla sempre encesa (Wake Lock API) --- */
