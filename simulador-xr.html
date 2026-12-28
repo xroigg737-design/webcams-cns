@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Simulador-XR — Patí Català</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#container{width:100%;height:100dvh;position:relative}
+canvas{display:block;width:100%;height:100%}
+
+#hud{position:absolute;top:0;left:0;right:0;padding:max(env(safe-area-inset-top),8px) 12px 0;pointer-events:none;z-index:10}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hud-pill{background:rgba(8,42,58,0.82);border:1px solid rgba(100,180,200,0.4);border-radius:10px;padding:6px 10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);min-width:0}
+.hud-label{font-size:9px;font-weight:800;letter-spacing:1px;color:#9bc6d0;text-transform:uppercase}
+.hud-value{font-size:16px;font-weight:730;color:#ecf8fa;font-variant-numeric:tabular-nums;line-height:1.2}
+.hud-unit{font-size:10px;color:#b5dce3;font-weight:500}
+.hud-center{text-align:center;margin-top:6px}
+.hud-heading{font-size:11px;font-weight:800;color:#a6e9e9;letter-spacing:1px}
+
+#compass{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:5;opacity:0.25}
+#compass svg{width:60px;height:60px}
+
+.btn-back{position:absolute;bottom:max(env(safe-area-inset-bottom,8px),12px);left:12px;z-index:20;pointer-events:auto;background:rgba(8,42,58,0.85);border:1px solid rgba(100,180,200,0.4);border-radius:12px;padding:10px 16px;color:#ecf8fa;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;display:flex;align-items:center;gap:6px}
+.btn-back:active{background:rgba(20,80,100,0.9)}
+
+.btn-gyro{position:absolute;bottom:max(env(safe-area-inset-bottom,8px),12px);right:12px;z-index:20;pointer-events:auto;background:rgba(8,42,58,0.85);border:1px solid rgba(100,180,200,0.4);border-radius:12px;padding:10px 16px;color:#ecf8fa;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-gyro:active{background:rgba(20,80,100,0.9)}
+.btn-gyro.active{background:rgba(23,124,131,0.85);border-color:#86d3d4}
+
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#062d40;z-index:100;transition:opacity 0.5s}
+#loading.done{opacity:0;pointer-events:none}
+#loading .inner{text-align:center;color:#ecf8fa}
+#loading h2{font-size:22px;margin-bottom:12px;letter-spacing:1px}
+#loading p{font-size:13px;color:#9bc6d0}
+.loader{width:40px;height:40px;border:3px solid #1a5667;border-top-color:#76e1d3;border-radius:50%;animation:spin 1s linear infinite;margin:16px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#instructions{position:absolute;bottom:70px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(8,42,58,0.88);border:1px solid rgba(100,180,200,0.35);border-radius:12px;padding:10px 18px;color:#c5e8eb;font-size:12px;font-weight:600;text-align:center;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:1;transition:opacity 2s}
+#instructions.hide{opacity:0}
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="loading">
+    <div class="inner">
+      <h2>Simulador-XR</h2>
+      <p>Preparant vista 3D...</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="hud-pill">
+        <div class="hud-label">Vent</div>
+        <div class="hud-value" id="hud-wind">12 <span class="hud-unit">kn</span></div>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-label">Rumb</div>
+        <div class="hud-value" id="hud-heading">045&deg;</div>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-label">Velocitat</div>
+        <div class="hud-value" id="hud-speed">6.2 <span class="hud-unit">kn</span></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="btn-back" href="index.html">&#8249; Tornar</a>
+  <button class="btn-gyro" id="btnGyro" onclick="toggleGyro()">Giroscopi</button>
+  <div id="instructions">Arrossega per mirar al voltant</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+
+var scene, camera, renderer, water, pati, clock;
+var mouseDown = false, mouseX = 0, mouseY = 0;
+var cameraYaw = 0, cameraPitch = 0.05;
+var gyroEnabled = false, gyroAvailable = false;
+var boatRoll = 0, boatPitch = 0, boatHeave = 0;
+var time = 0;
+
+var WIND_SPEED = 12;
+var BOAT_SPEED = 6.2;
+var HEADING = 45;
+
+function init() {
+  clock = new THREE.Clock();
+  scene = new THREE.Scene();
+
+  // Fog
+  scene.fog = new THREE.FogExp2(0x87CEEB, 0.0008);
+
+  // Camera — eye height on a patí ~1.2m above waterline
+  camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 10000);
+  camera.position.set(0, 1.4, 0);
+
+  // Renderer
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.9;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  document.getElementById('container').insertBefore(renderer.domElement, document.getElementById('hud'));
+
+  createSky();
+  createSun();
+  createWater();
+  createPati();
+  createWake();
+  createDistantBoats();
+
+  // Input
+  setupControls();
+
+  // Loading done
+  setTimeout(function() {
+    document.getElementById('loading').classList.add('done');
+    setTimeout(function() {
+      document.getElementById('instructions').classList.add('hide');
+    }, 4000);
+  }, 800);
+
+  window.addEventListener('resize', onResize);
+  animate();
+}
+
+// ── Sky ──
+function createSky() {
+  var skyGeo = new THREE.SphereGeometry(5000, 32, 15);
+  var skyMat = new THREE.ShaderMaterial({
+    uniforms: {
+      topColor: { value: new THREE.Color(0x0077be) },
+      bottomColor: { value: new THREE.Color(0xc6e8f5) },
+      offset: { value: 20 },
+      exponent: { value: 0.4 }
+    },
+    vertexShader: [
+      'varying vec3 vWorldPosition;',
+      'void main() {',
+      '  vec4 worldPosition = modelMatrix * vec4(position, 1.0);',
+      '  vWorldPosition = worldPosition.xyz;',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform vec3 topColor;',
+      'uniform vec3 bottomColor;',
+      'uniform float offset;',
+      'uniform float exponent;',
+      'varying vec3 vWorldPosition;',
+      'void main() {',
+      '  float h = normalize(vWorldPosition + offset).y;',
+      '  gl_FragColor = vec4(mix(bottomColor, topColor, max(pow(max(h, 0.0), exponent), 0.0)), 1.0);',
+      '}'
+    ].join('\n'),
+    side: THREE.BackSide
+  });
+  scene.add(new THREE.Mesh(skyGeo, skyMat));
+}
+
+// ── Sun ──
+function createSun() {
+  var sunLight = new THREE.DirectionalLight(0xfff4e0, 1.6);
+  sunLight.position.set(200, 300, 100);
+  scene.add(sunLight);
+
+  var ambientLight = new THREE.AmbientLight(0x6090b0, 0.5);
+  scene.add(ambientLight);
+
+  var hemiLight = new THREE.HemisphereLight(0x87CEEB, 0x1a5667, 0.4);
+  scene.add(hemiLight);
+
+  // Sun disc
+  var sunGeo = new THREE.CircleGeometry(80, 32);
+  var sunMat = new THREE.MeshBasicMaterial({ color: 0xFFF8DC, fog: false });
+  var sun = new THREE.Mesh(sunGeo, sunMat);
+  sun.position.set(200, 300, 100);
+  sun.lookAt(0, 0, 0);
+  scene.add(sun);
+}
+
+// ── Water ──
+function createWater() {
+  var waterGeo = new THREE.PlaneGeometry(10000, 10000, 256, 256);
+  var waterMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uColor1: { value: new THREE.Color(0x006994) },
+      uColor2: { value: new THREE.Color(0x0a3d5c) },
+      uSunColor: { value: new THREE.Color(0xfff4e0) },
+      uSunDir: { value: new THREE.Vector3(0.4, 0.6, 0.2).normalize() },
+      fogColor: { value: new THREE.Color(0x87CEEB) },
+      fogDensity: { value: 0.0008 }
+    },
+    vertexShader: [
+      'uniform float uTime;',
+      'varying vec3 vWorldPos;',
+      'varying vec3 vNormal;',
+      'varying float vFogDepth;',
+      '',
+      'vec3 wave(vec2 p, float t) {',
+      '  float y = 0.0;',
+      '  vec3 n = vec3(0.0, 1.0, 0.0);',
+      '  // Multiple wave layers for realism',
+      '  float w1 = sin(p.x * 0.04 + t * 0.8) * cos(p.y * 0.03 + t * 0.6) * 0.6;',
+      '  float w2 = sin(p.x * 0.08 + p.y * 0.06 + t * 1.1) * 0.3;',
+      '  float w3 = sin(p.x * 0.15 - t * 1.5) * cos(p.y * 0.12 + t * 0.9) * 0.15;',
+      '  float w4 = sin(p.x * 0.3 + p.y * 0.2 + t * 2.0) * 0.07;',
+      '  float w5 = sin(p.x * 0.02 + t * 0.3) * cos(p.y * 0.015 - t * 0.2) * 1.2;',
+      '  y = w1 + w2 + w3 + w4 + w5;',
+      '  // Approximate normal',
+      '  float dx = cos(p.x * 0.04 + t * 0.8) * 0.04 * cos(p.y * 0.03 + t * 0.6) * 0.6',
+      '          + cos(p.x * 0.08 + p.y * 0.06 + t * 1.1) * 0.08 * 0.3',
+      '          + cos(p.x * 0.15 - t * 1.5) * 0.15 * cos(p.y * 0.12 + t * 0.9) * 0.15;',
+      '  float dz = sin(p.x * 0.04 + t * 0.8) * (-sin(p.y * 0.03 + t * 0.6)) * 0.03 * 0.6',
+      '          + cos(p.x * 0.08 + p.y * 0.06 + t * 1.1) * 0.06 * 0.3;',
+      '  n = normalize(vec3(-dx, 1.0, -dz));',
+      '  return vec3(y, n.x, n.z);',
+      '}',
+      '',
+      'void main() {',
+      '  vec3 pos = position;',
+      '  vec3 w = wave(pos.xz, uTime);',
+      '  pos.y = w.x;',
+      '  vWorldPos = (modelMatrix * vec4(pos, 1.0)).xyz;',
+      '  vNormal = normalize(vec3(w.y, 1.0, w.z));',
+      '  vFogDepth = length((modelViewMatrix * vec4(pos, 1.0)).xyz);',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform vec3 uColor1;',
+      'uniform vec3 uColor2;',
+      'uniform vec3 uSunColor;',
+      'uniform vec3 uSunDir;',
+      'uniform vec3 fogColor;',
+      'uniform float fogDensity;',
+      'uniform float uTime;',
+      'varying vec3 vWorldPos;',
+      'varying vec3 vNormal;',
+      'varying float vFogDepth;',
+      '',
+      'void main() {',
+      '  vec3 viewDir = normalize(cameraPosition - vWorldPos);',
+      '  vec3 normal = normalize(vNormal);',
+      '',
+      '  // Fresnel',
+      '  float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 3.0);',
+      '  fresnel = mix(0.04, 1.0, fresnel);',
+      '',
+      '  // Base color with depth variation',
+      '  float depth = smoothstep(-2.0, 2.0, vWorldPos.y);',
+      '  vec3 waterColor = mix(uColor2, uColor1, depth);',
+      '',
+      '  // Specular (sun reflection)',
+      '  vec3 reflDir = reflect(-uSunDir, normal);',
+      '  float spec = pow(max(dot(viewDir, reflDir), 0.0), 256.0);',
+      '  float spec2 = pow(max(dot(viewDir, reflDir), 0.0), 32.0);',
+      '',
+      '  // Sky reflection',
+      '  vec3 skyRefl = mix(vec3(0.5, 0.7, 0.85), vec3(0.1, 0.4, 0.7), max(normal.y, 0.0));',
+      '',
+      '  vec3 color = mix(waterColor, skyRefl, fresnel * 0.6);',
+      '  color += uSunColor * spec * 2.5;',
+      '  color += uSunColor * spec2 * 0.15;',
+      '',
+      '  // Foam on wave peaks',
+      '  float foam = smoothstep(0.5, 0.9, vWorldPos.y) * 0.3;',
+      '  color = mix(color, vec3(0.9, 0.95, 1.0), foam);',
+      '',
+      '  // Fog',
+      '  float fogFactor = 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth);',
+      '  color = mix(color, fogColor, fogFactor);',
+      '',
+      '  gl_FragColor = vec4(color, 1.0);',
+      '}'
+    ].join('\n'),
+    side: THREE.FrontSide
+  });
+
+  water = new THREE.Mesh(waterGeo, waterMat);
+  water.rotation.x = -Math.PI / 2;
+  scene.add(water);
+}
+
+// ── Patí Català (visible parts from sailor's POV) ──
+function createPati() {
+  pati = new THREE.Group();
+
+  var woodColor = 0xC4883C;
+  var woodDark = 0x8B6914;
+  var ropeColor = 0xD4B896;
+  var metalColor = 0xA0A0A0;
+  var sailWhite = 0xFAF8F0;
+  var sailOrange = 0xE85D00;
+
+  // Hull (twin hulls visible at sides)
+  var hullGeo = new THREE.BoxGeometry(0.18, 0.12, 5.5);
+  var hullMat = new THREE.MeshStandardMaterial({ color: woodColor, roughness: 0.7, metalness: 0.05 });
+
+  // Port hull
+  var hullPort = new THREE.Mesh(hullGeo, hullMat);
+  hullPort.position.set(-1.1, -0.3, 0.3);
+  pati.add(hullPort);
+
+  // Starboard hull
+  var hullStbd = new THREE.Mesh(hullGeo, hullMat);
+  hullStbd.position.set(1.1, -0.3, 0.3);
+  pati.add(hullStbd);
+
+  // Hull bow shapes
+  var bowGeo = new THREE.ConeGeometry(0.09, 0.8, 4);
+  var bowPort = new THREE.Mesh(bowGeo, hullMat);
+  bowPort.rotation.x = -Math.PI / 2;
+  bowPort.position.set(-1.1, -0.3, -2.3);
+  pati.add(bowPort);
+  var bowStbd = new THREE.Mesh(bowGeo, hullMat);
+  bowStbd.rotation.x = -Math.PI / 2;
+  bowStbd.position.set(1.1, -0.3, -2.3);
+  pati.add(bowStbd);
+
+  // Cross beams
+  var beamMat = new THREE.MeshStandardMaterial({ color: woodDark, roughness: 0.65, metalness: 0.05 });
+  for (var i = 0; i < 4; i++) {
+    var beamGeo = new THREE.BoxGeometry(2.4, 0.06, 0.08);
+    var beam = new THREE.Mesh(beamGeo, beamMat);
+    beam.position.set(0, -0.22, -1.2 + i * 0.9);
+    pati.add(beam);
+  }
+
+  // Deck planks (trampoline area)
+  var deckMat = new THREE.MeshStandardMaterial({ color: 0xE8D5B0, roughness: 0.9, metalness: 0, transparent: true, opacity: 0.85 });
+  var deckGeo = new THREE.PlaneGeometry(2.0, 2.8);
+  var deck = new THREE.Mesh(deckGeo, deckMat);
+  deck.rotation.x = -Math.PI / 2;
+  deck.position.set(0, -0.19, 0.2);
+  pati.add(deck);
+
+  // Mast
+  var mastGeo = new THREE.CylinderGeometry(0.035, 0.04, 8.5, 8);
+  var mastMat = new THREE.MeshStandardMaterial({ color: metalColor, roughness: 0.3, metalness: 0.7 });
+  var mast = new THREE.Mesh(mastGeo, mastMat);
+  mast.position.set(0, 4.0, -1.0);
+  pati.add(mast);
+
+  // Boom
+  var boomGeo = new THREE.CylinderGeometry(0.025, 0.025, 3.5, 6);
+  var boomMat = new THREE.MeshStandardMaterial({ color: metalColor, roughness: 0.35, metalness: 0.6 });
+  var boom = new THREE.Mesh(boomGeo, boomMat);
+  boom.rotation.z = Math.PI / 2;
+  boom.rotation.y = 0.3;
+  boom.position.set(1.5, 1.2, -0.6);
+  pati.add(boom);
+
+  // Main sail (triangular shape using custom geometry)
+  var sailShape = new THREE.Shape();
+  sailShape.moveTo(0, 0);
+  sailShape.lineTo(0, 7.5);
+  sailShape.lineTo(3.2, 0);
+  sailShape.closePath();
+
+  var sailGeo = new THREE.ShapeGeometry(sailShape);
+  var sailMat = new THREE.MeshStandardMaterial({
+    color: sailWhite, roughness: 0.8, metalness: 0,
+    side: THREE.DoubleSide, transparent: true, opacity: 0.92
+  });
+  var sail = new THREE.Mesh(sailGeo, sailMat);
+  sail.rotation.y = -Math.PI / 2 + 0.3;
+  sail.position.set(0.1, 0.9, -1.0);
+  sail.name = 'mainsail';
+  pati.add(sail);
+
+  // Orange sail band (number area)
+  var bandShape = new THREE.Shape();
+  bandShape.moveTo(0, 2.0);
+  bandShape.lineTo(0, 3.5);
+  bandShape.lineTo(1.8, 2.0);
+  bandShape.lineTo(1.0, 2.0);
+  bandShape.closePath();
+  var bandGeo = new THREE.ShapeGeometry(bandShape);
+  var bandMat = new THREE.MeshStandardMaterial({
+    color: sailOrange, roughness: 0.75, metalness: 0,
+    side: THREE.DoubleSide, transparent: true, opacity: 0.9
+  });
+  var band = new THREE.Mesh(bandGeo, bandMat);
+  band.rotation.y = -Math.PI / 2 + 0.3;
+  band.position.set(0.12, 0.9, -1.0);
+  pati.add(band);
+
+  // Shrouds (stays/wires)
+  var ropeMat = new THREE.MeshStandardMaterial({ color: ropeColor, roughness: 0.8 });
+  var wireGeo = new THREE.CylinderGeometry(0.008, 0.008, 9, 4);
+
+  var shroudPort = new THREE.Mesh(wireGeo, ropeMat);
+  shroudPort.position.set(-0.9, 3.8, -0.3);
+  shroudPort.rotation.z = 0.12;
+  pati.add(shroudPort);
+
+  var shroudStbd = new THREE.Mesh(wireGeo, ropeMat);
+  shroudStbd.position.set(0.9, 3.8, -0.3);
+  shroudStbd.rotation.z = -0.12;
+  pati.add(shroudStbd);
+
+  // Tiller (canya del timó)
+  var tillerGeo = new THREE.CylinderGeometry(0.015, 0.02, 1.4, 6);
+  var tillerMat = new THREE.MeshStandardMaterial({ color: woodDark, roughness: 0.6 });
+  var tiller = new THREE.Mesh(tillerGeo, tillerMat);
+  tiller.rotation.x = Math.PI / 2;
+  tiller.position.set(0, 0.1, 1.8);
+  pati.add(tiller);
+
+  // Rudder
+  var rudderGeo = new THREE.BoxGeometry(0.03, 0.6, 0.35);
+  var rudder = new THREE.Mesh(rudderGeo, hullMat);
+  rudder.position.set(0, -0.5, 2.5);
+  pati.add(rudder);
+
+  pati.position.set(0, 0.2, 0);
+  scene.add(pati);
+}
+
+// ── Wake / estela ──
+var wakeMeshes = [];
+function createWake() {
+  var wakeMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15, side: THREE.DoubleSide });
+  for (var i = 0; i < 2; i++) {
+    var wGeo = new THREE.PlaneGeometry(0.3 + i * 0.2, 12, 1, 20);
+    var w = new THREE.Mesh(wGeo, wakeMat.clone());
+    w.rotation.x = -Math.PI / 2;
+    w.position.set(i === 0 ? -1.1 : 1.1, 0.02, 7);
+    scene.add(w);
+    wakeMeshes.push(w);
+  }
+}
+
+// ── Distant boats ──
+function createDistantBoats() {
+  for (var i = 0; i < 6; i++) {
+    var g = new THREE.Group();
+    var angle = Math.random() * Math.PI * 2;
+    var dist = 200 + Math.random() * 600;
+    g.position.set(Math.cos(angle) * dist, 0.3, Math.sin(angle) * dist);
+
+    // Tiny hull
+    var hGeo = new THREE.BoxGeometry(0.5, 0.2, 2);
+    var hMat = new THREE.MeshStandardMaterial({ color: 0xC4883C });
+    g.add(new THREE.Mesh(hGeo, hMat));
+
+    // Tiny sail
+    var sShape = new THREE.Shape();
+    sShape.moveTo(0, 0); sShape.lineTo(0, 3); sShape.lineTo(1.2, 0); sShape.closePath();
+    var sMat = new THREE.MeshStandardMaterial({ color: 0xFAF8F0, side: THREE.DoubleSide });
+    var sMesh = new THREE.Mesh(new THREE.ShapeGeometry(sShape), sMat);
+    sMesh.rotation.y = -Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+    sMesh.position.set(0, 0.3, -0.5);
+    g.add(sMesh);
+
+    g.rotation.y = Math.random() * Math.PI * 2;
+    scene.add(g);
+  }
+}
+
+// ── Controls ──
+function setupControls() {
+  var el = renderer.domElement;
+
+  // Touch
+  el.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 1) {
+      mouseDown = true;
+      mouseX = e.touches[0].clientX;
+      mouseY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  el.addEventListener('touchmove', function(e) {
+    if (!mouseDown || gyroEnabled) return;
+    var dx = e.touches[0].clientX - mouseX;
+    var dy = e.touches[0].clientY - mouseY;
+    cameraYaw -= dx * 0.004;
+    cameraPitch = Math.max(-0.6, Math.min(0.8, cameraPitch - dy * 0.003));
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+  }, { passive: true });
+
+  el.addEventListener('touchend', function() { mouseDown = false; }, { passive: true });
+
+  // Mouse
+  el.addEventListener('mousedown', function(e) {
+    mouseDown = true;
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  el.addEventListener('mousemove', function(e) {
+    if (!mouseDown || gyroEnabled) return;
+    var dx = e.clientX - mouseX;
+    var dy = e.clientY - mouseY;
+    cameraYaw -= dx * 0.003;
+    cameraPitch = Math.max(-0.6, Math.min(0.8, cameraPitch - dy * 0.002));
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  el.addEventListener('mouseup', function() { mouseDown = false; });
+  el.addEventListener('mouseleave', function() { mouseDown = false; });
+
+  // Gyroscope
+  if (window.DeviceOrientationEvent) {
+    gyroAvailable = true;
+  } else {
+    document.getElementById('btnGyro').style.display = 'none';
+  }
+}
+
+function toggleGyro() {
+  if (!gyroAvailable) return;
+
+  if (!gyroEnabled) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function(state) {
+        if (state === 'granted') {
+          enableGyro();
+        }
+      }).catch(function() {});
+    } else {
+      enableGyro();
+    }
+  } else {
+    gyroEnabled = false;
+    window.removeEventListener('deviceorientation', onDeviceOrientation);
+    document.getElementById('btnGyro').classList.remove('active');
+  }
+}
+
+var gyroAlpha0 = null, gyroBeta0 = null;
+
+function enableGyro() {
+  gyroEnabled = true;
+  gyroAlpha0 = null;
+  document.getElementById('btnGyro').classList.add('active');
+  window.addEventListener('deviceorientation', onDeviceOrientation);
+}
+
+function onDeviceOrientation(e) {
+  if (!gyroEnabled) return;
+  if (e.alpha === null) return;
+
+  if (gyroAlpha0 === null) {
+    gyroAlpha0 = e.alpha;
+    gyroBeta0 = e.beta;
+  }
+
+  var alpha = (e.alpha - gyroAlpha0) * Math.PI / 180;
+  var beta = (e.beta - gyroBeta0) * Math.PI / 180;
+
+  cameraYaw = -alpha;
+  cameraPitch = Math.max(-0.6, Math.min(0.8, -beta * 0.5));
+}
+
+function onResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+// ── Animation ──
+function animate() {
+  requestAnimationFrame(animate);
+  var dt = clock.getDelta();
+  time += dt;
+
+  // Water animation
+  if (water && water.material.uniforms) {
+    water.material.uniforms.uTime.value = time;
+  }
+
+  // Boat motion (heave, roll, pitch from waves)
+  boatHeave = Math.sin(time * 0.8) * 0.3 + Math.sin(time * 1.3) * 0.15 + Math.sin(time * 0.3) * 0.5;
+  boatRoll = Math.sin(time * 0.7) * 0.04 + Math.sin(time * 1.1) * 0.02;
+  boatPitch = Math.sin(time * 0.5) * 0.03 + Math.sin(time * 0.9) * 0.015;
+
+  if (pati) {
+    pati.position.y = 0.2 + boatHeave * 0.15;
+    pati.rotation.z = boatRoll;
+    pati.rotation.x = boatPitch;
+
+    // Sail flutter
+    var sail = pati.getObjectByName('mainsail');
+    if (sail) {
+      sail.rotation.y = -Math.PI / 2 + 0.3 + Math.sin(time * 2.5) * 0.02;
+    }
+  }
+
+  // Camera follows boat motion
+  camera.position.y = 1.4 + boatHeave * 0.15;
+
+  // Camera look direction
+  var lookX = Math.sin(cameraYaw) * Math.cos(cameraPitch);
+  var lookY = Math.sin(cameraPitch);
+  var lookZ = -Math.cos(cameraYaw) * Math.cos(cameraPitch);
+  camera.lookAt(camera.position.x + lookX, camera.position.y + lookY, camera.position.z + lookZ);
+
+  // Slight camera roll from boat
+  camera.rotation.z = boatRoll * 0.5;
+
+  // Wake animation
+  for (var i = 0; i < wakeMeshes.length; i++) {
+    var w = wakeMeshes[i];
+    w.material.opacity = 0.1 + Math.sin(time * 1.5 + i) * 0.05;
+  }
+
+  // Water offset (simulate forward motion)
+  if (water) {
+    water.material.uniforms.uTime.value = time;
+  }
+
+  // HUD
+  var heading = ((HEADING + cameraYaw * 180 / Math.PI) % 360 + 360) % 360;
+  document.getElementById('hud-heading').innerHTML = ('000' + Math.round(heading)).slice(-3) + '&deg;';
+
+  var speed = BOAT_SPEED + Math.sin(time * 0.4) * 0.3;
+  document.getElementById('hud-speed').innerHTML = speed.toFixed(1) + ' <span class="hud-unit">kn</span>';
+
+  renderer.render(scene, camera);
+}
+
+init();
+</script>
+</body>
+</html>
