@@ -375,6 +375,10 @@ canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&e.pointerT
 canvas.addEventListener('pointermove',e=>{if(!pinchPointers.has(e.pointerId))return;pinchPointers.set(e.pointerId,canvasPoint(e));let next=pinchMeasure();if(next&&pinchPrev){changeZoom(next.d/pinchPrev.d,pinchPrev.x,pinchPrev.y,next.x-pinchPrev.x,next.y-pinchPrev.y);e.preventDefault()}pinchPrev=next});
 for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{pinchPointers.delete(e.pointerId);pinchPrev=pinchMeasure()});
 canvas.addEventListener('wheel',e=>{if(settingsPause)return;e.preventDefault();const p=canvasPoint(e);changeZoom(Math.exp(clamp(-e.deltaY*.0015,-.4,.4)),p.x,p.y)},{passive:false});
+let mousePan=null;
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen')return;if(settingsPause)return;const p=canvasPoint(e);mousePan={x:p.x,y:p.y};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
+canvas.addEventListener('pointermove',e=>{if(!mousePan||e.pointerType==='touch'||e.pointerType==='pen')return;const p=canvasPoint(e);changeZoom(1,width/2,height/2,p.x-mousePan.x,p.y-mousePan.y);mousePan={x:p.x,y:p.y}});
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(e.pointerType!=='touch'&&e.pointerType!=='pen')mousePan=null});
 window.addEventListener('keydown',e=>{if(e.repeat||settingsPause||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||''))return;const k=canonKey(e);if(k==='+'||k==='-'){changeZoom(k==='-'?1/1.18:1.18);e.preventDefault()}});
 let lastView=0; // 0 patí, 2 tram: la vista a què es torna des del circuit
 function syncView(){if(viewMode!==1)lastView=viewMode;const b=$('viewzoom'),c=$('viewcircuit'),n=lastView===2?tr_("TRAM"):tr_("PATÍ");b.innerHTML=tr_("<small>VISTA</small>")+n;b.classList.toggle('active',viewMode!==1);b.setAttribute('aria-label',tr_("Vista actual: ")+n+tr_(". Prem per canviar."));c.classList.toggle('active',viewMode===1);c.setAttribute('aria-pressed',String(viewMode===1))}
@@ -2414,19 +2418,20 @@ document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===L
 reset();requestAnimationFrame(frame);
 try{if(sessionStorage.getItem('pati-reopen')){sessionStorage.removeItem('pati-reopen');$('settings').click();openSub('lang')}}catch(_){}
 
-/* --- Pantalla completa al primer toc (Android/Chrome) --- */
+/* --- Pantalla completa (Android/Chrome): reintenta fins que funcioni --- */
 (function(){
  if(window.navigator.standalone)return;
- let done=false;
+ function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
  function goFull(){
-  if(done)return;done=true;
-  const targets=[document.getElementById('app'),document.body,document.documentElement];
+  if(isFull())return;
+  const targets=[document.documentElement,document.body,document.getElementById('app')];
   for(const el of targets){
+   if(!el)continue;
    const rq=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;
-   if(rq){try{rq.call(el,{navigationUI:'hide'})}catch(_){try{rq.call(el)}catch(_){}}break;}
+   if(rq){try{rq.call(el,{navigationUI:'hide'}).catch(function(){})}catch(_){try{rq.call(el)}catch(_){}}break;}
   }
  }
- ['pointerdown','touchstart','click'].forEach(e=>window.addEventListener(e,goFull,{once:true}));
+ ['pointerdown','touchstart','click'].forEach(e=>window.addEventListener(e,goFull));
 })();
 
 /* --- Pantalla sempre encesa (Wake Lock API) --- */
