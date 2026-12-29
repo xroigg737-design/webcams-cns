@@ -1256,7 +1256,7 @@
         .video-btn:active { transform: scale(0.97); }
         .video-btn-icon { font-size: 1.1em; }
 
-        /* Simuladors: una escena viva que es fa lliscar (patí, catamarà, aerodinàmica) */
+        /* Simuladors: dos apartats, Regates (patí i catamarà) i Aerodinàmica, sobre una escena viva */
         .sx { --c: #ffc65c; max-width: 860px; margin: 0 auto; padding: 14px 12px 6px; }
         .sx[data-e="cata"] { --c: #b9d7e8; }
         .sx[data-e="aero"] { --c: #6ff0c8; }
@@ -1283,11 +1283,24 @@
         .sx-go:active { transform: scale(.96); }
         .sx-go[aria-disabled="true"] { background: rgba(14,26,51,0.55); color: #fff; padding: 0 24px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.5); cursor: default; }
         .sx-go[aria-disabled="true"] i { display: none; }
-        .sx-go:focus-visible, .sx-dock button:focus-visible, .sx-mes a:focus-visible, .sx-mes button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        .sx-dock { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+        .sx-go:focus-visible, .sx-grup button:focus-visible, .sx-dock button:focus-visible, .sx-mes a:focus-visible, .sx-mes button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .sx-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .sx-grup button {
+            --g: #ffc65c; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 18px; text-align: left; border: 0; border-radius: 18px;
+            background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.62); font: inherit; cursor: pointer; transition: background .3s ease, color .3s ease; -webkit-tap-highlight-color: transparent;
+        }
+        .sx-grup button[data-g="aero"] { --g: #6ff0c8; }
+        .sx-grup button[aria-pressed="true"] { background: var(--g); color: #0e1a33; }
+        .sx-grup svg { width: 34px; height: 34px; flex-shrink: 0; color: var(--g); }
+        .sx-grup button[aria-pressed="true"] svg { color: #0e1a33; }
+        .sx-grup b { display: block; font-size: 1.16em; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+        .sx-grup span span { display: block; font-size: 0.84em; font-weight: 600; line-height: 1.25; margin-top: 3px; opacity: .85; }
+        .sx[data-e="aero"] .sx-dock { display: none; }
+        .sx[data-e="aero"] .sx-mes { margin-top: 6px; }
+        .sx-dock { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; }
         .sx-dock::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.14); }
         .sx-dock::after {
-            content: ''; position: absolute; left: 0; top: 0; width: calc(100% / 3); height: 3px; border-radius: 2px; background: var(--c);
+            content: ''; position: absolute; left: 0; top: 0; width: 50%; height: 3px; border-radius: 2px; background: var(--c);
             transform: translateX(calc(var(--p, 0) * 100%)); transition: background .4s ease;
         }
         .sx-dock button {
@@ -1309,7 +1322,8 @@
         .sx-mes p { margin: 0; font-size: 0.92em; line-height: 1.4; color: rgba(255,255,255,0.72); text-align: center; }
         @media (max-width: 560px) {
             .sx { padding: 12px 0 4px; }
-            .sx-dock button { flex-direction: column; gap: 4px; font-size: 0.82em; min-height: 70px; }
+            .sx-grup { gap: 8px; } .sx-grup button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 14px; }
+            .sx-grup svg { width: 28px; height: 28px; }
             .sx-cap { left: 20px; top: 20px; } .sx-go { left: 20px; bottom: 20px; }
         }
         @media (prefers-reduced-motion: reduce) { .sx *, .sx-dock::after { transition: none !important; } }
@@ -2195,7 +2209,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.66<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.67<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2958,19 +2972,22 @@
             <div class="apunts-panel" id="simulador-panel">
                 <button class="apunts-tornar" onclick="tancaSimulador()">&#8249; Menú anterior</button>
                 <div class="sx" id="sx" data-e="pati">
+                    <div class="sx-grup" role="group" aria-label="Tria l'apartat">
+                        <button type="button" data-g="reg" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h15l-3.500 4.500L20 13H5z"/><path d="M10 4v9M5 8.500h11.500"/></svg><span><b>Regates</b><span>Patí i catamarà</span></span></button>
+                        <button type="button" data-g="aero" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15C9 10 14 8.500 20 9.500" stroke-width="2.800"/><path d="M2 11C6 5 13 3 22 5"/><path d="M2 19c6 0 11-4.500 20-4.500"/><path d="M8 20.500c5-.5 8-2 14-2"/></svg><span><b>Aerodinàmica</b><span>Forces a la vela</span></span></button>
+                    </div>
                     <div class="sx-esc" id="sx-esc">
                         <canvas id="sx-cv" aria-hidden="true"></canvas>
                         <div class="sx-cap">
                             <div data-e="pati" class="on"><h3>Patí Català</h3><p class="sx-autor">by Aleix Munté</p><p>Regata sense timó: tot és pes i escota.</p></div>
                             <div data-e="cata"><h3>Catamarà</h3><p>Encara és dins la boira.</p></div>
-                            <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Toca la vela i canvia-li l'angle.</p></div>
+                            <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Llisca el dit i canvia l'angle de la vela.</p></div>
                         </div>
                         <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Salpa: obre el simulador de patí"><span>Salpa</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
                     </div>
-                    <div class="sx-dock" role="group" aria-label="Tria el simulador">
+                    <div class="sx-dock" role="group" aria-label="Tria el vaixell">
                         <button type="button" data-e="pati" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2l2 15"/><path d="M15 2.500C9 6 5.500 10 4 14.500c4 1 8.500 1 12.600 0"/><path d="M2.500 18.500h19l-1.500 2.500H4z"/></svg>Patí</button>
                         <button type="button" data-e="cata" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v14"/><path d="M12 3C8 6 5 10 4 15h8"/><path d="M14 5l6 10h-6"/><path d="M2 18h9l-1 3H4z"/><path d="M14 18h8l-2 3h-5z"/></svg>Catamarà</button>
-                        <button type="button" data-e="aero" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15C9 10 14 8.500 20 9.500" stroke-width="2.800"/><path d="M2 11C6 5 13 3 22 5"/><path d="M2 19c6 0 11-4.500 20-4.500"/><path d="M8 20.500c5-.5 8-2 14-2"/></svg>Aerodinàmica</button>
                     </div>
                     <div class="sx-mes">
                         <div data-e="pati" class="on">
@@ -5497,10 +5514,10 @@ function tancaSimulador() {
     document.getElementById('simulador-panel').classList.remove('obert');
     document.getElementById('regates-cards').style.display = '';
 }
-/* Simuladors: panorama marí de tres escenes en un sol llenç. S'hi passa amb els botons o lliscant el dit; només es dibuixa quan es veu */
+/* Simuladors: panorama marí de tres escenes en un sol llenç. A Regates es passa de patí a catamarà amb els botons o lliscant el dit; l'aerodinàmica és un apartat a part; només es dibuixa quan es veu */
 var SX = (function() {
     const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
-    const x = cv.getContext('2d'), K = ['pati', 'cata', 'aero'], quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const x = cv.getContext('2d'), K = ['pati', 'cata', 'aero'],  quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const GO = { pati: ['Salpa', 'simulador.html'], cata: ['Properament', ''], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
     // Cel (dalt, mig, horitzó) i mar (lluny, a prop) de cada escena
     const C = [['#1a2150', '#8d3f78', '#ffae5e', '#b8567a', '#101c45'], ['#22384f', '#5d7f97', '#c3d5dd', '#86a5b5', '#1c3a50'], ['#04121f', '#062235', '#0a3344', '#07283a', '#031019']]
@@ -5592,7 +5609,7 @@ var SX = (function() {
         x.fillStyle = '#6ff0c8'; x.beginPath(); x.arc(m[0], m[1], 8, 0, 7); x.fill();
         const k = Math.atan2(e[1] - q[1], e[0] - q[0]); x.strokeStyle = x.fillStyle = '#ff8a4c'; x.lineWidth = 6; x.beginPath(); x.moveTo(q[0], q[1] - 6); x.lineTo(e[0] - Math.cos(k) * 12, e[1] - Math.sin(k) * 12); x.stroke();
         x.beginPath(); x.moveTo(e[0] + Math.cos(k) * 6, e[1] + Math.sin(k) * 6); x.lineTo(e[0] + Math.cos(k + 2.5) * 19, e[1] + Math.sin(k + 2.5) * 19); x.lineTo(e[0] + Math.cos(k - 2.5) * 19, e[1] + Math.sin(k - 2.5) * 19); x.fill();
-        x.font = '700 14px system-ui'; x.textAlign = 'right'; x.fillStyle = lin.st > .3 ? '#ffb39a' : '#d8fff2'; x.fillText(Math.round(aoa) + '°' + (lin.st > .3 ? ' · l\'aire es desprèn' : ''), W - 22, H - 26);
+        x.font = '700 14px system-ui'; x.textAlign = 'right'; x.fillStyle = lin.st > .3 ? '#ffb39a' : '#d8fff2'; x.fillText(Math.round(aoa) + '°' + (lin.st > .3 ? ' · l\'aire es desprèn' : ''), W - 22, W < 560 ? H * .37 : H - 26);
         x.restore();
     }
     function dibuixa() {
@@ -5634,23 +5651,24 @@ var SX = (function() {
         raf = 0; if (!vis) return; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; T += dt;
         const q = p; if (!drag || drag.k !== 'x') p += (to - p) * (1 - Math.exp(-6.5 * dt)); if (Math.abs(to - p) < .0005) p = to;
         vel += ((p - q) / dt - vel) * .2; aoa += (aoaTo - aoa) * (1 - Math.exp(-9 * dt)); if (!drag && to === 2 && T > (SXt || 0)) aoaTo = 16 + 7 * Math.sin(T * .55);
-        el.style.setProperty('--p', p.toFixed(3)); if (surt) surt = Math.min(1, surt + dt / .55); dibuixa(); raf = requestAnimationFrame(pas);
+        el.style.setProperty('--p', Math.min(1, p).toFixed(3)); if (surt) surt = Math.min(1, surt + dt / .55); dibuixa(); raf = requestAnimationFrame(pas);
     }
-    let SXt = 0;
-    const viu = () => { if (quiet) { if (vis) { p = to; el.style.setProperty('--p', p); aoa = aoaTo; dibuixa(); } return; } if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } };
+    let SXt = 0, reg = 'pati';
+    const viu = () => { if (quiet) { if (vis) { p = to; el.style.setProperty('--p', Math.min(1, p)); aoa = aoaTo; dibuixa(); } return; } if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } };
     function tria(k) {
-        to = K.indexOf(k); el.dataset.e = k; go.firstElementChild.textContent = GO[k][0]; go.setAttribute('aria-label', k === 'pati' ? 'Salpa: obre el simulador de patí' : k === 'aero' ? 'Obre el simulador d\'aerodinàmica' : 'Simulador de catamarà, properament');
+        to = K.indexOf(k); if (to < 2) reg = k; el.dataset.e = k; go.firstElementChild.textContent = GO[k][0]; go.setAttribute('aria-label', k === 'pati' ? 'Salpa: obre el simulador de patí' : k === 'aero' ? 'Obre el simulador d\'aerodinàmica' : 'Simulador de catamarà, properament');
         if (GO[k][1]) { go.href = GO[k][1]; go.removeAttribute('aria-disabled'); } else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
         if (k === 'aero') { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
         el.querySelectorAll('.sx-cap > div, .sx-mes > div').forEach(d => d.classList.toggle('on', d.dataset.e === k));
-        el.querySelectorAll('.sx-dock button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === k)); viu();
+        el.querySelectorAll('.sx-dock button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === k)); el.querySelectorAll('.sx-grup button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.g === 'aero') === (k === 'aero'))); viu();
     }
+    el.querySelectorAll('.sx-grup button').forEach(b => b.addEventListener('click', () => tria(b.dataset.g === 'aero' ? 'aero' : reg)));
     el.querySelectorAll('.sx-dock button').forEach(b => b.addEventListener('click', () => tria(b.dataset.e)));
-    // Lliscar canvia d'escena; al túnel, tocar la vela li canvia l'angle
-    const angle = e => { const r = esc.getBoundingClientRect(); aoaTo = cl(2 + (e.clientY - r.top) / r.height * 38, 2, 38); SXt = T + 4; if (quiet) viu(); };
-    esc.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a')) return; const r = esc.getBoundingClientRect(), v = to === 2 && Math.abs(e.clientX - r.left - r.width * .58) < r.width * .34 && e.clientY - r.top > r.height * .34; drag = { x: e.clientX, y: e.clientY, p, k: v ? 'a' : '', id: e.pointerId, l: e.clientX, v: 0 }; if (v) { angle(e); esc.setPointerCapture(e.pointerId); } });
-    esc.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (drag.k === 'a') { angle(e); return; } if (!drag.k && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.k = 'x'; esc.setPointerCapture(e.pointerId); } if (drag.k === 'x') { p = cl(drag.p - dx / W * 1.1, -.12, 2.12); drag.v = e.clientX - drag.l; drag.l = e.clientX; } });
-    const fi = () => { if (!drag) return; const d = drag; drag = null; if (d.k === 'x') { const m = p - d.p, i = Math.round(d.p); tria(K[cl(Math.abs(m) > .16 ? i + Math.sign(m) : i, 0, 2)]); } };
+    // Lliscar passa de patí a catamarà; al túnel, canvia l'angle de la vela
+    const angle = e => { aoaTo = cl(drag.a + (e.clientX - drag.x) / W * 45 + (e.clientY - drag.y) / H * 45, 2, 38); SXt = T + 4; if (quiet) viu(); };
+    esc.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a')) return; const v = to === 2; drag = { x: e.clientX, y: e.clientY, p, k: v ? 'a' : '', id: e.pointerId, l: e.clientX, v: 0, a: aoa }; if (v) esc.setPointerCapture(e.pointerId); });
+    esc.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (drag.k === 'a') { angle(e); return; } if (!drag.k && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.k = 'x'; esc.setPointerCapture(e.pointerId); } if (drag.k === 'x') { p = cl(drag.p - dx / W * 1.1, -.12, 1.12); drag.v = e.clientX - drag.l; drag.l = e.clientX; } });
+    const fi = () => { if (!drag) return; const d = drag; drag = null; if (d.k === 'x') { const m = p - d.p, i = Math.round(d.p); tria(K[cl(Math.abs(m) > .16 ? i + Math.sign(m) : i, 0, 1)]); } };
     esc.addEventListener('pointerup', fi); esc.addEventListener('pointercancel', fi);
     // En salpar, el patí surt de l'escena i s'obre el simulador
     go.addEventListener('click', e => { if (!GO[el.dataset.e][1]) { e.preventDefault(); return; } if (el.dataset.e !== 'pati' || quiet || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (!surt) { surt = .01; setTimeout(() => { location.href = go.href; }, 520); } });
