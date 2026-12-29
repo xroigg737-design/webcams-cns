@@ -1256,165 +1256,63 @@
         .video-btn:active { transform: scale(0.97); }
         .video-btn-icon { font-size: 1.1em; }
 
-        /* Simulador submenú — items visuals */
-        .sim-items {
-            display: flex; flex-direction: column; gap: 14px;
-            padding: 16px; max-width: 420px; margin: 0 auto;
+        /* Simuladors: una escena viva que es fa lliscar (patí, catamarà, aerodinàmica) */
+        .sx { --c: #ffc65c; max-width: 860px; margin: 0 auto; padding: 14px 12px 6px; }
+        .sx[data-e="cata"] { --c: #b9d7e8; }
+        .sx[data-e="aero"] { --c: #6ff0c8; }
+        .sx-esc {
+            position: relative; height: clamp(370px, 56vw, 480px); border-radius: 24px; overflow: hidden;
+            background: #1b2347; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+            box-shadow: 0 22px 50px -18px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.10);
         }
-        /* Botó START simulador */
-        .sim-start {
-            display: flex; align-items: center; gap: 16px;
-            padding: 0; border-radius: 16px; overflow: hidden;
-            background: linear-gradient(135deg, #0a3d52, #0c5970);
-            border: 2px solid #2ec4c4; color: #fff;
-            text-decoration: none; cursor: pointer;
-            transition: all 0.3s ease; position: relative;
-            animation: startGlow 2.5s ease-in-out infinite;
+        .sx-esc canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .sx-cap { position: absolute; left: 24px; top: 22px; right: 24px; pointer-events: none; text-shadow: 0 2px 14px rgba(8,14,36,0.55); }
+        .sx-cap > div { transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); position: absolute; inset: 0 0 auto 0; }
+        .sx-cap > div:not(.on) { opacity: 0; transform: translateX(-22px); visibility: hidden; transition-duration: .15s; }
+        .sx-cap h3 { margin: 0; font-size: clamp(2.1em, 7.6vw, 3.7em); line-height: .95; font-weight: 900; letter-spacing: -0.035em; color: #fff; }
+        .sx-cap p { margin: 8px 0 0; font-size: 0.95em; line-height: 1.35; color: rgba(255,255,255,0.88); max-width: 17em; }
+        .sx-cap .sx-autor { font-weight: 800; font-size: 1.12em; color: var(--c); }
+        .sx-go {
+            position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 12px;
+            min-height: 56px; padding: 0 12px 0 24px; border-radius: 28px; background: var(--c); color: #0e1a33;
+            font-size: 1.08em; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px -6px rgba(4,8,24,0.7);
+            transition: transform .2s ease, background .4s ease; -webkit-tap-highlight-color: transparent;
         }
-        .sim-start:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(46,196,196,0.45); }
-        .sim-start:active { transform: scale(0.97); }
-        .sim-start-visual {
-            width: 80px; height: 80px; flex-shrink: 0;
-            background: radial-gradient(circle at 40% 40%, #1affe0, #0ab89e 40%, #064d44 80%);
-            display: grid; place-items: center; position: relative;
+        .sx-go i { width: 36px; height: 36px; border-radius: 50%; background: #0e1a33; color: var(--c); display: grid; place-items: center; transition: transform .25s ease; }
+        .sx-go:hover i { transform: translateX(3px); }
+        .sx-go:active { transform: scale(.96); }
+        .sx-go[aria-disabled="true"] { background: rgba(14,26,51,0.55); color: #fff; padding: 0 24px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.5); cursor: default; }
+        .sx-go[aria-disabled="true"] i { display: none; }
+        .sx-go:focus-visible, .sx-dock button:focus-visible, .sx-mes a:focus-visible, .sx-mes button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .sx-dock { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+        .sx-dock::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.14); }
+        .sx-dock::after {
+            content: ''; position: absolute; left: 0; top: 0; width: calc(100% / 3); height: 3px; border-radius: 2px; background: var(--c);
+            transform: translateX(calc(var(--p, 0) * 100%)); transition: background .4s ease;
         }
-        .sim-start-visual::after {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.35) 0%, transparent 60%);
+        .sx-dock button {
+            display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 62px; padding: 8px 4px; background: none; border: 0;
+            color: rgba(255,255,255,0.66); font: inherit; font-size: 0.94em; font-weight: 700; cursor: pointer; transition: color .25s ease; -webkit-tap-highlight-color: transparent;
         }
-        .sim-start-play {
-            width: 0; height: 0; border-style: solid;
-            border-width: 14px 0 14px 24px;
-            border-color: transparent transparent transparent #fff;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-            z-index: 1; animation: playBounce 2s ease-in-out infinite;
+        .sx-dock button[aria-pressed="true"] { color: #fff; }
+        .sx-dock svg { width: 26px; height: 26px; flex-shrink: 0; transition: color .25s ease, transform .35s cubic-bezier(.2,1.6,.4,1); }
+        .sx-dock button[aria-pressed="true"] svg { color: var(--c); transform: translateY(-2px) rotate(-6deg); }
+        .sx-mes { min-height: 64px; display: grid; }
+        .sx-mes > div { grid-area: 1 / 1; display: flex; gap: 10px; align-items: center; justify-content: center; transition: opacity .3s ease; }
+        .sx-mes > div:not(.on) { opacity: 0; visibility: hidden; }
+        .sx-mes a, .sx-mes button {
+            flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 6px 12px; border: 0; border-radius: 14px;
+            background: rgba(255,255,255,0.08); color: #eef4fa; font: inherit; font-size: 0.94em; font-weight: 700; text-decoration: none; text-align: left; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent;
         }
-        .sim-start-text {
-            flex: 1; padding: 14px 0;
+        .sx-mes a:hover, .sx-mes button:hover { background: rgba(255,255,255,0.14); }
+        .sx-mes svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--c); }
+        .sx-mes p { margin: 0; font-size: 0.92em; line-height: 1.4; color: rgba(255,255,255,0.72); text-align: center; }
+        @media (max-width: 560px) {
+            .sx { padding: 12px 0 4px; }
+            .sx-dock button { flex-direction: column; gap: 4px; font-size: 0.82em; min-height: 70px; }
+            .sx-cap { left: 20px; top: 20px; } .sx-go { left: 20px; bottom: 20px; }
         }
-        .sim-start-text b {
-            display: block; font-size: 1.1em; font-weight: 800; letter-spacing: 0.5px;
-        }
-        .sim-start-text span {
-            display: block; font-size: 0.72em; color: rgba(255,255,255,0.5); margin-top: 3px;
-        }
-        .sim-start-arrow {
-            font-size: 1.6em; padding-right: 18px; opacity: 0.7;
-            animation: arrowSlide 1.5s ease-in-out infinite;
-        }
-        @keyframes startGlow {
-            0%, 100% { box-shadow: 0 0 10px rgba(46,196,196,0.15); border-color: #2ec4c4; }
-            50% { box-shadow: 0 0 22px rgba(46,196,196,0.5), 0 0 50px rgba(46,196,196,0.12); border-color: #7aeaea; }
-        }
-        @keyframes playBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.15); }
-        }
-        @keyframes arrowSlide {
-            0%, 100% { transform: translateX(0); opacity: 0.7; }
-            50% { transform: translateX(6px); opacity: 1; }
-        }
-        /* Cards manual PDF / Vídeo */
-        .sim-manual-card {
-            display: flex; align-items: center; gap: 14px;
-            padding: 12px 16px; border-radius: 14px;
-            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.4); text-decoration: none; cursor: default;
-        }
-        .sim-manual-icon {
-            width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
-            display: grid; place-items: center; position: relative; overflow: hidden;
-        }
-        .sim-manual-icon::after {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25) 0%, transparent 60%);
-        }
-        .sim-manual-icon.icon-pdf {
-            background: linear-gradient(145deg, #e74c3c, #c0392b);
-            box-shadow: 0 3px 10px rgba(231,76,60,0.3);
-            animation: iconFloat 3s ease-in-out infinite;
-        }
-        .sim-manual-icon.icon-video {
-            background: linear-gradient(145deg, #3498db, #2980b9);
-            box-shadow: 0 3px 10px rgba(52,152,219,0.3);
-            animation: iconFloat 3s ease-in-out infinite 0.4s;
-        }
-        .sim-manual-icon svg { z-index: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3)); }
-        .sim-manual-text { flex: 1; }
-        .sim-manual-text b { display: block; font-size: 0.88em; font-weight: 700; color: rgba(255,255,255,0.5); }
-        .sim-manual-text span { display: block; font-size: 0.7em; color: rgba(255,255,255,0.3); margin-top: 2px; }
-        .sim-manual-tag {
-            font-size: 0.68em; font-weight: 700; padding: 3px 10px; border-radius: 8px;
-            background: rgba(255,183,77,0.12); color: #ffb74d; white-space: nowrap;
-        }
-        .sim-tabs {
-            display: flex; gap: 4px; margin: 0 auto 16px; padding: 3px;
-            max-width: 420px;
-            background: rgba(255,255,255,0.06); border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .sim-tab {
-            flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 9px 10px; border: 1px solid transparent; border-radius: 8px; cursor: pointer;
-            font-size: 0.72em; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
-            color: rgba(255,255,255,0.5); background: transparent; transition: all 0.25s;
-        }
-        .sim-tab:hover:not(.active) { color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.06); }
-        .sim-tab.active {
-            background: rgba(46,196,196,0.18); color: #4dd9d9;
-            border-color: rgba(46,196,196,0.35); box-shadow: 0 0 10px rgba(46,196,196,0.15);
-        }
-        .sim-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
-        .sim-tab-content { display: none; }
-        .sim-tab-content.active { display: block; }
-        /* Patí o catamarà, dins de la pestanya Regata */
-        .sim-barca { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; padding: 0 16px; }
-        .sim-barca button {
-            flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 11px 8px; border-radius: 12px; cursor: pointer; font: inherit; font-size: 0.88em; font-weight: 800;
-            color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
-        }
-        .sim-barca button.active { color: #fff; background: linear-gradient(135deg, #0a3d52, #0c5970); border-color: #2ec4c4; }
-        .sim-barca svg { width: 22px; height: 22px; flex-shrink: 0; }
-        .sim-items[hidden] { display: none; }
-        .sim-aviat { cursor: default; animation: none; border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); }
-        .sim-aviat:hover, .sim-aviat:active { transform: none; box-shadow: none; }
-        .sim-aviat .sim-start-visual { background: linear-gradient(135deg, #24475a, #16303f); }
-        .sim-aviat svg { width: 46px; height: 46px; z-index: 1; }
-        .sim-aviat .sim-start-text .sim-autor { color: #ffb347; }
-        /* Autor de cada simulador */
-        .sim-start-text .sim-autor, .sim-autor { display: block; font-size: 0.95em; font-weight: 800; color: #ffd84a; letter-spacing: 0.3px; }
-        .sim-start-text .sim-autor { margin-top: 5px; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
-        .sim-aero-card .sim-autor { margin-bottom: 10px; }
-        .sim-aero-card {
-            max-width: 420px; margin: 0 auto; padding: 36px 24px; text-align: center;
-            border-radius: 14px; background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        .sim-aero-icon { font-size: 2.8em; margin-bottom: 14px; }
-        .sim-aero-title { font-size: 1.1em; font-weight: 800; color: #fff; margin-bottom: 8px; }
-        .sim-aero-desc { font-size: 0.82em; color: rgba(255,255,255,0.4); margin-bottom: 22px; line-height: 1.5; }
-        .sim-aero-link {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 12px 28px; border-radius: 12px;
-            background: linear-gradient(135deg, #0a3d52, #0c5970);
-            border: 2px solid #2ec4c4; color: #fff;
-            font-size: 0.9em; font-weight: 700; text-decoration: none;
-            transition: all 0.25s; margin-bottom: 18px;
-        }
-        .sim-aero-link:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(46,196,196,0.35); }
-        @keyframes blinkDev { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-        .sim-dev-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            margin-top: 14px; padding: 7px 18px; border-radius: 20px;
-            background: rgba(255,152,0,0.1); border: 1px solid rgba(255,152,0,0.2);
-            color: #ffb74d; font-size: 0.75em; font-weight: 700; letter-spacing: 0.3px;
-            animation: blinkDev 2s ease-in-out infinite;
-        }
-        @keyframes iconFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
-        }
+        @media (prefers-reduced-motion: reduce) { .sx *, .sx-dock::after { transition: none !important; } }
 
         /* Subsecció Apunts i Vídeos */
         .apunts-panel {
@@ -2297,7 +2195,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.65<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.66<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -3059,45 +2957,28 @@
             <!-- Subsecció Simulador Regates i Aerodinàmica -->
             <div class="apunts-panel" id="simulador-panel">
                 <button class="apunts-tornar" onclick="tancaSimulador()">&#8249; Menú anterior</button>
-                <div class="sim-tabs">
-                    <button class="sim-tab active" onclick="canviaSimTab('regata')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L7 4l5 10 4-6 6 12"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Regata</button>
-                    <button class="sim-tab" onclick="canviaSimTab('aero')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg> Aerodinàmica</button>
-                </div>
-                <div class="sim-tab-content active" id="sim-tab-regata">
-                    <div class="sim-barca">
-                        <button type="button" id="sim-b-pati" class="active" aria-pressed="true" onclick="canviaSimBarca('pati')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v15"/><path d="M9 3c5 3 8 7 9 11H9"/><path d="M3 18h18l-2 3H5z"/></svg> Patí</button>
-                        <button type="button" id="sim-b-cata" aria-pressed="false" onclick="canviaSimBarca('cata')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v14"/><path d="M11 2c4 1 7 7 7 12h-7"/><path d="M9 5l-5 9h5"/><path d="M2 17h8l-1 4H4z"/><path d="M14 17h8l-2 4h-5z"/><path d="M10 17h4"/></svg> Catamarà</button>
-                    </div>
-                    <div class="sim-items" id="sim-cata" hidden>
-                        <div class="sim-start sim-aviat">
-                            <div class="sim-start-visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v14"/><path d="M11 2c4 1 7 7 7 12h-7"/><path d="M9 5l-5 9h5"/><path d="M2 17h8l-1 4H4z"/><path d="M14 17h8l-2 4h-5z"/><path d="M10 17h4"/></svg></div>
-                            <div class="sim-start-text"><b>Simulador Catamarà</b><span class="sim-autor">Properament</span></div>
+                <div class="sx" id="sx" data-e="pati">
+                    <div class="sx-esc" id="sx-esc">
+                        <canvas id="sx-cv" aria-hidden="true"></canvas>
+                        <div class="sx-cap">
+                            <div data-e="pati" class="on"><h3>Patí Català</h3><p class="sx-autor">by Aleix Munté</p><p>Regata sense timó: tot és pes i escota.</p></div>
+                            <div data-e="cata"><h3>Catamarà</h3><p>Encara és dins la boira.</p></div>
+                            <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Toca la vela i canvia-li l'angle.</p></div>
                         </div>
+                        <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Salpa: obre el simulador de patí"><span>Salpa</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
                     </div>
-                    <div class="sim-items" id="sim-pati">
-                        <a class="sim-start" href="simulador.html">
-                            <div class="sim-start-visual"><div class="sim-start-play"></div></div>
-                            <div class="sim-start-text"><b>Obrir Simulador</b><span>Patí Català 0.53</span><span class="sim-autor">by Aleix Munté</span></div>
-                            <div class="sim-start-arrow">&#10140;</div>
-                        </a>
-                        <a class="sim-manual-card" href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" style="cursor:pointer;text-decoration:none;color:inherit">
-                            <div class="sim-manual-icon icon-pdf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
-                            <div class="sim-manual-text"><b>Manual d'usuari</b><span>Guia completa en PDF</span></div>
-                        </a>
-                        <div class="sim-manual-card" style="cursor:pointer" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4')">
-                            <div class="sim-manual-icon icon-video"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-                            <div class="sim-manual-text"><b>Vídeo tutorial</b><span>Aprèn a navegar pas a pas</span></div>
+                    <div class="sx-dock" role="group" aria-label="Tria el simulador">
+                        <button type="button" data-e="pati" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2l2 15"/><path d="M15 2.500C9 6 5.500 10 4 14.500c4 1 8.500 1 12.600 0"/><path d="M2.500 18.500h19l-1.500 2.500H4z"/></svg>Patí</button>
+                        <button type="button" data-e="cata" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v14"/><path d="M12 3C8 6 5 10 4 15h8"/><path d="M14 5l6 10h-6"/><path d="M2 18h9l-1 3H4z"/><path d="M14 18h8l-2 3h-5z"/></svg>Catamarà</button>
+                        <button type="button" data-e="aero" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15C9 10 14 8.500 20 9.500" stroke-width="2.800"/><path d="M2 11C6 5 13 3 22 5"/><path d="M2 19c6 0 11-4.500 20-4.500"/><path d="M8 20.500c5-.5 8-2 14-2"/></svg>Aerodinàmica</button>
+                    </div>
+                    <div class="sx-mes">
+                        <div data-e="pati" class="on">
+                            <a href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></svg>Manual d'usuari</a>
+                            <button type="button" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/></svg>Vídeo tutorial</button>
                         </div>
-                    </div>
-                </div>
-                <div class="sim-tab-content" id="sim-tab-aero">
-                    <div class="sim-aero-card">
-                        <div class="sim-aero-icon">&#9881;</div>
-                        <div class="sim-aero-title">Simulador Aerodinàmica</div>
-                        <div class="sim-autor">by Verdi</div>
-                        <div class="sim-aero-desc">Simulador de forces aerodinàmiques del patí català.</div>
-                        <a href="https://i-xr.duckdns.org/simulador-proves/" target="_blank" rel="noopener" class="sim-aero-link">Obrir Simulador &#10140;</a>
-                        <span class="sim-dev-badge">&#9881; En desenvolupament....</span>
+                        <div data-e="cata"><p>Quan estigui a punt, el trobaràs aquí.</p></div>
+                        <div data-e="aero"><p>En desenvolupament: hi pot haver canvis cada dia.</p></div>
                     </div>
                 </div>
             </div>
@@ -5616,19 +5497,168 @@ function tancaSimulador() {
     document.getElementById('simulador-panel').classList.remove('obert');
     document.getElementById('regates-cards').style.display = '';
 }
-function canviaSimBarca(quina) {
-    ['pati', 'cata'].forEach(function(k) {
-        var b = document.getElementById('sim-b-' + k);
-        b.classList.toggle('active', k === quina);
-        b.setAttribute('aria-pressed', k === quina);
-        document.getElementById('sim-' + k).hidden = k !== quina;
-    });
-}
-function canviaSimTab(tab) {
-    document.querySelectorAll('.sim-tab').forEach(function(b,i){ b.classList.toggle('active', i === (tab==='regata'?0:1)); });
-    document.getElementById('sim-tab-regata').classList.toggle('active', tab==='regata');
-    document.getElementById('sim-tab-aero').classList.toggle('active', tab==='aero');
-}
+/* Simuladors: panorama marí de tres escenes en un sol llenç. S'hi passa amb els botons o lliscant el dit; només es dibuixa quan es veu */
+var SX = (function() {
+    const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
+    const x = cv.getContext('2d'), K = ['pati', 'cata', 'aero'], quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GO = { pati: ['Salpa', 'simulador.html'], cata: ['Properament', ''], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
+    // Cel (dalt, mig, horitzó) i mar (lluny, a prop) de cada escena
+    const C = [['#1a2150', '#8d3f78', '#ffae5e', '#b8567a', '#101c45'], ['#22384f', '#5d7f97', '#c3d5dd', '#86a5b5', '#1c3a50'], ['#04121f', '#062235', '#0a3344', '#07283a', '#031019']]
+        .map(a => a.map(c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16))));
+    let W = 0, H = 0, p = 0, to = 0, vel = 0, raf = 0, vis = false, last = 0, T = 0, drag = null, surt = 0, aoa = 16, aoaTo = 16, lin = null, linA = -1;
+    const cl = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
+    const col = (k, a) => { const i = cl(Math.floor(p), 0, 1), t = cl(p - i, 0, 1), A = C[i][k], B = C[i + 1][k]; return 'rgba(' + A.map((v, j) => Math.round(mix(v, B[j], t))).join(',') + ',' + (a === undefined ? 1 : a) + ')'; };
+    const on = i => cl(1 - Math.abs(p - i) * 1.25, 0, 1), off = (i, par) => (i - p) * W * (par || 1);
+
+    function mida() {
+        const r = esc.getBoundingClientRect(); if (!r.width) return;
+        const d = Math.min(window.devicePixelRatio || 1, 1.75);
+        W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); x.setTransform(d, 0, 0, d, 0, 0); linA = -1;
+    }
+    const ona = (X, k, t) => Math.sin(X * .011 * (1.7 - k * .16) + t * (.5 + k * .13) + k * 2.1) * (1.2 + k * 1.5) + Math.sin(X * .027 * (1.5 - k * .13) - t * .8 + k) * (.5 + k * .7);
+
+    // Església i poble a contrallum
+    function sitges(X, Y, u) {
+        x.beginPath(); x.moveTo(X - 26 * u, Y);
+        [[-26, -3], [-22, -3], [-22, -6], [-17, -6], [-17, -4.500], [-13, -4.500], [-13, -8], [-7, -8], [-7, -10], [-5, -10], [-5, -20], [-4.200, -20], [-3.200, -25], [-2.200, -20], [-1.400, -20], [-1.400, -13], [1, -13], [4, -16], [7, -13], [10, -13], [10, -10], [13, -10], [13, -17], [14.500, -20], [16, -17], [16, -7], [20, -5], [25, -3], [33, 0]].forEach(q => x.lineTo(X + q[0] * u, Y + q[1] * u));
+        x.closePath(); x.fill();
+    }
+    // Patí de costat, amb la proa a la dreta; u = píxels per metre
+    function pati(X, Y, u, rot, tela, patro) {
+        x.save(); x.translate(X, Y); x.rotate(rot); x.scale(u, u); x.lineJoin = x.lineCap = 'round';
+        x.fillStyle = '#4a2a18'; x.beginPath(); x.moveTo(-2.3, -.62); x.lineTo(3.05, -.66); x.quadraticCurveTo(3, -.3, 2.6, -.26); x.lineTo(-2.15, -.3); x.closePath(); x.fill();
+        const g = x.createLinearGradient(-2, -5, 2, -1); g.addColorStop(0, tela[0]); g.addColorStop(1, tela[1]);
+        x.fillStyle = g; x.beginPath(); x.moveTo(1.86, -.95); x.lineTo(1.42, -6.45); x.quadraticCurveTo(-.55, -4.4, -2.05, -1.3); x.quadraticCurveTo(-.1, -.72, 1.86, -.95); x.fill();
+        x.strokeStyle = tela[2]; x.lineWidth = .045;
+        for (const f of [.36, .66]) { const a = mix(1.86, 1.42, f), y = mix(-.95, -6.45, f), b = mix(-2.05, 1.42, Math.pow(f, 1.18)) - .12 * (1 - f); x.beginPath(); x.moveTo(a, y); x.quadraticCurveTo((a + b) / 2, y + .34 * (1 - f) + .1, b, y - .12); x.stroke(); }
+        if (patro) { x.save(); x.fillStyle = tela[2]; x.font = '800 .56px system-ui'; x.textAlign = 'center'; x.fillText('3228', .55, -2.05 - 1.55); x.restore(); }
+        x.strokeStyle = '#2c2130'; x.lineWidth = .085; x.beginPath(); x.moveTo(1.93, -.4); x.lineTo(1.42, -6.6); x.stroke();
+        x.lineWidth = .022; x.strokeStyle = 'rgba(30,22,40,.75)'; x.beginPath(); x.moveTo(2.75, -.4); x.lineTo(1.52, -5.4); x.moveTo(1.5, -.4); x.lineTo(1.6, -4.4); x.moveTo(-2.05, -1.3); x.lineTo(-2.2, -.35); x.stroke();
+        const h = x.createLinearGradient(0, -.45, 0, .12); h.addColorStop(0, '#f0b36c'); h.addColorStop(.35, '#b8733c'); h.addColorStop(1, '#5b321b');
+        x.fillStyle = h; x.beginPath(); x.moveTo(-2.75, -.36); x.lineTo(2.85, -.45); x.quadraticCurveTo(2.86, -.05, 2.35, .1); x.lineTo(-2.3, .1); x.closePath(); x.fill();
+        if (patro) { // regatista penjat
+            x.lineWidth = .24; x.strokeStyle = '#27304a'; x.beginPath(); x.moveTo(-.5, -.5); x.lineTo(-.85, -.72); x.lineTo(-1.15, -.5); x.stroke();
+            x.lineWidth = .4; x.strokeStyle = '#e2452f'; x.beginPath(); x.moveTo(-1.2, -.68); x.lineTo(-1.38, -1.15); x.stroke();
+            x.lineWidth = .13; x.strokeStyle = '#d9a077'; x.beginPath(); x.moveTo(-1.3, -1.15); x.lineTo(-.85, -.98); x.stroke();
+            x.fillStyle = '#d9a077'; x.beginPath(); x.arc(-1.43, -1.58, .19, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(-1.43, -1.62, .2, Math.PI, 0); x.lineTo(-1.08, -1.6); x.fill();
+        }
+        x.restore();
+    }
+    function cata(X, Y, u, rot, a) {
+        x.save(); x.globalAlpha *= a; x.translate(X, Y); x.rotate(rot); x.scale(u, u); x.lineJoin = 'round';
+        x.fillStyle = 'rgba(38,62,82,.9)'; x.beginPath(); x.moveTo(1.1, -1.05); x.lineTo(1.0, -8.3); x.quadraticCurveTo(-.7, -8, -1.5, -4.6); x.quadraticCurveTo(-1.85, -2.6, -1.9, -1.05); x.closePath(); x.fill();
+        x.fillStyle = 'rgba(66,96,118,.85)'; x.beginPath(); x.moveTo(1.25, -6.6); x.quadraticCurveTo(2.2, -3.6, 2.75, -.8); x.lineTo(1.3, -1.1); x.closePath(); x.fill();
+        x.strokeStyle = 'rgba(190,212,224,.4)'; x.lineWidth = .05; for (const y of [-2.5, -4, -5.5, -7]) { x.beginPath(); x.moveTo(1.08, y); x.lineTo(-1.8 + Math.max(0, -y - 2.4) * .24, y - .12); x.stroke(); }
+        x.fillStyle = '#1d3345'; for (const d of [-.32, 0]) { x.beginPath(); x.moveTo(-2.9 + d * .4, -.45 + d); x.lineTo(2.9 + d, -.62 + d); x.quadraticCurveTo(3.05 + d, -.1 + d, 2.5 + d, .1 + d); x.lineTo(-2.8, .1 + d); x.closePath(); x.fill(); }
+        x.restore();
+    }
+    // Túnel de vent: la vela vista des de dalt són 14 remolins sobre la corba, amb la força justa perquè l'aire no la travessi
+    function flux() {
+        const cx = W * (W < 560 ? .54 : .6), cy = H * .64, c = Math.min(W * .56, H * .74), a = aoa * Math.PI / 180, N = 14, V = [], pt = s => { const z = (s - .5) * c, b = -.13 * c * 4 * s * (1 - s); return [cx + z * Math.cos(a) - b * Math.sin(a), cy + z * Math.sin(a) + b * Math.cos(a)]; };
+        const st = cl((aoa - 24) / 12, 0, 1), M = []; let G = 0;
+        for (let i = 0; i < N; i++) V.push([...pt((i + .25) / N), 0]);
+        for (let i = 0; i < N; i++) { // cap velocitat a través de la tela a cada punt de control
+            const q = pt((i + .75) / N), e = pt((i + .7) / N), f = pt((i + .8) / N), l = Math.hypot(f[0] - e[0], f[1] - e[1]), nx = -(f[1] - e[1]) / l, ny = (f[0] - e[0]) / l;
+            M.push(V.map(v => { const dx = q[0] - v[0], dy = q[1] - v[1], r = dx * dx + dy * dy; return (-dy * nx + dx * ny) / r; }).concat(-nx));
+        }
+        for (let i = 0; i < N; i++) { let m = i; for (let j = i + 1; j < N; j++) if (Math.abs(M[j][i]) > Math.abs(M[m][i])) m = j; [M[i], M[m]] = [M[m], M[i]]; for (let j = 0; j < N; j++) if (j !== i) { const f = M[j][i] / M[i][i]; for (let k = i; k <= N; k++) M[j][k] -= f * M[i][k]; } }
+        for (let i = 0; i < N; i++) { V[i][2] = M[i][N] / M[i][i] * (1 - .5 * st); G += Math.abs(V[i][2]); }
+        const L = [];
+        for (let j = 0; j < 25; j++) {
+            let X = -20, Y = H * (.06 + j * .05), P = [[X, Y]], m = 1; const n = Math.ceil((W + 60) / 9);
+            for (let i = 0; i < n * 1.4 && X < W + 30; i++) {
+                let u = 1, v = 0; for (const q of V) { const dx = X - q[0], dy = Y - q[1], r = Math.max(dx * dx + dy * dy, 90); u -= q[2] * dy / r; v += q[2] * dx / r; }
+                const s = Math.hypot(u, v); m = Math.max(m, s); X += u / s * 9; Y += v / s * 9; if (st > 0 && X > cx && Math.abs(Y - cy) < c * .3) Y += Math.sin(X * .07 + j * 2) * st * 2.4; P.push([X, Y]);
+            }
+            L.push({ P, m });
+        }
+        lin = { L, pt, G: G / c, st, c }; linA = aoa;
+    }
+    function tunel(A, dx) {
+        if (Math.abs(linA - aoa) > .15 || !lin) flux();
+        x.save(); x.globalAlpha = A; x.translate(dx, 0); x.lineCap = x.lineJoin = 'round';
+        x.strokeStyle = 'rgba(111,240,200,.07)'; x.lineWidth = 1; x.beginPath(); for (let i = 0; i < W; i += 36) { x.moveTo(i, 0); x.lineTo(i, H); } for (let i = 0; i < H; i += 36) { x.moveTo(0, i); x.lineTo(W, i); } x.stroke();
+        lin.L.forEach((l, j) => {
+            const h = cl((l.m - 1.12) * 1.5, 0, 1), c = [mix(70, 255, h), mix(190, 214, h), mix(205, 120, h)].map(Math.round).join(',');
+            x.beginPath(); l.P.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]));
+            x.setLineDash([]); x.lineWidth = 1.1; x.strokeStyle = 'rgba(' + c + ',.26)'; x.stroke();
+            x.setLineDash([26, 74]); x.lineDashOffset = -T * (95 + 70 * h) - j * 37; x.lineWidth = 2.2; x.strokeStyle = 'rgba(' + c + ',.95)'; x.stroke();
+        });
+        x.setLineDash([]);
+        { // ombra darrere del text, per sota de la vela
+             x.save(); x.scale(1, .42); const s = x.createRadialGradient(W * .16, H * .4, 0, W * .16, H * .4, Math.max(W * .62, 330)); s.addColorStop(0, 'rgba(4,17,30,.98)'); s.addColorStop(.62, 'rgba(4,17,30,.9)'); s.addColorStop(1, 'rgba(4,17,30,0)'); x.fillStyle = s; x.fillRect(0, 0, W, H / .42); x.restore(); }
+        x.beginPath(); for (let i = 0; i <= 24; i++) { const q = lin.pt(i / 24); i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]); } x.lineWidth = 7; x.strokeStyle = '#fff'; x.shadowColor = 'rgba(111,240,200,.8)'; x.shadowBlur = 14; x.stroke(); x.shadowBlur = 0;
+        const m = lin.pt(0), q = lin.pt(.36), a = aoa * Math.PI / 180, F = Math.min(lin.c * (.12 + lin.G * 1.1), H * .30), e = [q[0] + Math.sin(a) * F * .8, q[1] - Math.cos(a) * F];
+        x.fillStyle = '#6ff0c8'; x.beginPath(); x.arc(m[0], m[1], 8, 0, 7); x.fill();
+        const k = Math.atan2(e[1] - q[1], e[0] - q[0]); x.strokeStyle = x.fillStyle = '#ff8a4c'; x.lineWidth = 6; x.beginPath(); x.moveTo(q[0], q[1] - 6); x.lineTo(e[0] - Math.cos(k) * 12, e[1] - Math.sin(k) * 12); x.stroke();
+        x.beginPath(); x.moveTo(e[0] + Math.cos(k) * 6, e[1] + Math.sin(k) * 6); x.lineTo(e[0] + Math.cos(k + 2.5) * 19, e[1] + Math.sin(k + 2.5) * 19); x.lineTo(e[0] + Math.cos(k - 2.5) * 19, e[1] + Math.sin(k - 2.5) * 19); x.fill();
+        x.font = '700 14px system-ui'; x.textAlign = 'right'; x.fillStyle = lin.st > .3 ? '#ffb39a' : '#d8fff2'; x.fillText(Math.round(aoa) + '°' + (lin.st > .3 ? ' · l\'aire es desprèn' : ''), W - 22, H - 26);
+        x.restore();
+    }
+    function dibuixa() {
+        const hz = H * .60, mar = 1 - cl((p - 1) * 1.15, 0, 1), t = T;
+        const g = x.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, col(0)); g.addColorStop(.6, col(1)); g.addColorStop(1, col(2)); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(0, 0, W, H);
+        if (p > 1) { const f = x.createLinearGradient(0, 0, 0, H), a = cl((p - 1) * 1.3, 0, 1); f.addColorStop(0, 'rgba(4,16,29,' + a + ')'); f.addColorStop(.65, 'rgba(8,46,62,' + a + ')'); f.addColorStop(1, 'rgba(3,18,28,' + a + ')'); x.fillStyle = f; x.fillRect(0, 0, W, H); }
+        const a0 = on(0), sx = W * .70 + off(0, .55), sy = hz - H * .075;
+        if (a0 > 0) {
+            x.globalAlpha = a0; const s = x.createRadialGradient(sx, sy, 0, sx, sy, H * .62); s.addColorStop(0, 'rgba(255,226,160,.95)'); s.addColorStop(.12, 'rgba(255,190,110,.62)'); s.addColorStop(1, 'rgba(255,140,90,0)'); x.fillStyle = s; x.fillRect(0, 0, W, hz + 4);
+            x.fillStyle = '#fff0c4'; x.beginPath(); x.arc(sx, sy, H * .072, 0, 7); x.fill();
+        }
+        if (mar > 0) { // serra i Sitges
+            x.globalAlpha = mar * .55; x.fillStyle = col(1); x.beginPath(); x.moveTo(0, hz); for (let i = 0; i <= W + 20; i += 20) { const q = i + p * W * .6; x.lineTo(i, hz - H * (.055 + .03 * Math.sin(q * .006 + 1) + .014 * Math.sin(q * .017))); } x.lineTo(W, hz); x.fill();
+            x.globalAlpha = a0; x.fillStyle = '#4d2a5c'; sitges(W * .24 + off(0, .7), hz + 1, H * .0062);
+        }
+        x.globalAlpha = 1;
+        for (let k = 0; k < 7 && mar > 0; k++) {
+            if (k === 2 && a0 > 0) { [[.10, .50, '#ff6b57', 0], [.47, .60, '#4fc3f7', 1], [.90, .46, '#ffe08a', 2]].forEach(q => { x.globalAlpha = a0; const X = W * q[0] + off(0, .85) + Math.sin(t * .12 + q[3] * 2) * 14; pati(X, hz + H * .035 * (q[1] * 2) + ona(X, 2, t) * .5, H * .0165 * (.6 + q[1]), .05 + Math.sin(t * .7 + q[3]) * .03, [q[2], q[2], 'rgba(40,20,50,.4)']); }); }
+            if (k === 5) {
+                const u = Math.min(H * .068, W * .088), X = W * (W < 560 ? .60 : .66), Y = hz + H * .205;
+                if (a0 > 0) { const e = surt ? Math.pow(surt, 2) * W * .9 : 0, X0 = X + off(0, 1.1) + e, r = .075 + Math.sin(t * .9) * .025 + cl(vel * .05, -.16, .16) + surt * .1;
+                    x.globalAlpha = a0; x.fillStyle = 'rgba(255,236,210,.5)'; for (let i = 0; i < 16; i++) { const f = (i * .137 + t * .55) % 1; x.beginPath(); x.ellipse(X0 - u * (2.4 + f * 5), Y + Math.sin(i * 7) * 4 + f * 9, u * .5 * (1 - f) + 2, 2.4 * (1 - f) + .5, 0, 0, 7); x.fill(); }
+                    pati(X0, Y + ona(X0, 4, t) * .8, u, r, ['#fff3d8', '#ff9d6e', 'rgba(70,34,74,.75)'], true); }
+                const a1 = on(1); if (a1 > 0) { x.globalAlpha = 1; cata(X + off(1, 1.1), Y + ona(X, 4, t) * .8, u * .86, -.03 + Math.sin(t * .6) * .02 + cl(vel * .05, -.12, .12), a1 * .92); }
+                // boia
+                if (a0 > 0) { const bx = W * (W < 560 ? .95 : .93) + off(0, 1.25), by = Y + H * .05 + ona(bx, 5, t); x.save(); x.globalAlpha = a0; x.translate(bx, by); x.rotate(Math.sin(t * 1.1) * .09); x.fillStyle = '#ff6a2b'; x.beginPath(); x.moveTo(-H * .032, 6); x.lineTo(-H * .022, -H * .1); x.quadraticCurveTo(0, -H * .118, H * .022, -H * .1); x.lineTo(H * .032, 6); x.fill(); x.fillStyle = 'rgba(255,255,255,.85)'; x.fillRect(-H * .0275, -H * .062, H * .055, H * .02); x.restore(); }
+            }
+            const f = Math.pow(k / 7, 1.5), y = hz + f * (H - hz) * .98; x.globalAlpha = mar; const A = cl(k / 6, 0, 1);
+            x.fillStyle = (() => { const m = col(3).match(/\d+/g), n = col(4).match(/\d+/g); return 'rgb(' + [0, 1, 2].map(i => Math.round(mix(+m[i], +n[i], A))).join(',') + ')'; })();
+            const d = p * W * (.5 + k * .16); x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W + 12; i += 12) x.lineTo(i, y + ona(i + d, k, t)); x.lineTo(W, H); x.fill();
+            if (a0 > 0 && k < 6) { x.globalAlpha = a0 * (.75 - k * .1); x.fillStyle = '#ffd08a'; for (let i = 0; i < 5; i++) { const w = (6 + k * 5) * (1 + Math.sin(t * 1.7 + i * 2.3 + k)), X = sx + Math.sin(i * 5.1 + k * 3 + t * .3) * (12 + k * 11); if (w > 1) { x.beginPath(); x.ellipse(X, y + 4 + i * (1 + k * .9), w, .9 + k * .22, 0, 0, 7); x.fill(); } } }
+        }
+        const a1 = on(1); if (a1 > 0) for (let i = 0; i < 5; i++) { // boira
+            const X = ((i * .29 + t * .012 * (1 + i * .3)) % 1.5 - .25) * W + off(1, .8), Y = H * (.44 + i * .1), r = W * .42; x.save(); x.globalAlpha = a1 * .55; x.translate(X, Y); x.scale(1, .24); const s = x.createRadialGradient(0, 0, 0, 0, 0, r); s.addColorStop(0, 'rgba(214,228,236,.75)'); s.addColorStop(1, 'rgba(214,228,236,0)'); x.fillStyle = s; x.fillRect(-r, -r, r * 2, r * 2); x.restore(); }
+        const a2 = on(2); if (a2 > 0) tunel(a2, off(2, .5));
+        x.globalAlpha = 1; const o = x.createLinearGradient(0, 0, W * .75, 0); o.addColorStop(0, 'rgba(8,14,40,.42)'); o.addColorStop(1, 'rgba(8,14,40,0)'); x.fillStyle = o; x.fillRect(0, 0, W, H);
+    }
+    function pas(n) {
+        raf = 0; if (!vis) return; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; T += dt;
+        const q = p; if (!drag || drag.k !== 'x') p += (to - p) * (1 - Math.exp(-6.5 * dt)); if (Math.abs(to - p) < .0005) p = to;
+        vel += ((p - q) / dt - vel) * .2; aoa += (aoaTo - aoa) * (1 - Math.exp(-9 * dt)); if (!drag && to === 2 && T > (SXt || 0)) aoaTo = 16 + 7 * Math.sin(T * .55);
+        el.style.setProperty('--p', p.toFixed(3)); if (surt) surt = Math.min(1, surt + dt / .55); dibuixa(); raf = requestAnimationFrame(pas);
+    }
+    let SXt = 0;
+    const viu = () => { if (quiet) { if (vis) { p = to; el.style.setProperty('--p', p); aoa = aoaTo; dibuixa(); } return; } if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } };
+    function tria(k) {
+        to = K.indexOf(k); el.dataset.e = k; go.firstElementChild.textContent = GO[k][0]; go.setAttribute('aria-label', k === 'pati' ? 'Salpa: obre el simulador de patí' : k === 'aero' ? 'Obre el simulador d\'aerodinàmica' : 'Simulador de catamarà, properament');
+        if (GO[k][1]) { go.href = GO[k][1]; go.removeAttribute('aria-disabled'); } else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
+        if (k === 'aero') { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
+        el.querySelectorAll('.sx-cap > div, .sx-mes > div').forEach(d => d.classList.toggle('on', d.dataset.e === k));
+        el.querySelectorAll('.sx-dock button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === k)); viu();
+    }
+    el.querySelectorAll('.sx-dock button').forEach(b => b.addEventListener('click', () => tria(b.dataset.e)));
+    // Lliscar canvia d'escena; al túnel, tocar la vela li canvia l'angle
+    const angle = e => { const r = esc.getBoundingClientRect(); aoaTo = cl(2 + (e.clientY - r.top) / r.height * 38, 2, 38); SXt = T + 4; if (quiet) viu(); };
+    esc.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a')) return; const r = esc.getBoundingClientRect(), v = to === 2 && Math.abs(e.clientX - r.left - r.width * .58) < r.width * .34 && e.clientY - r.top > r.height * .34; drag = { x: e.clientX, y: e.clientY, p, k: v ? 'a' : '', id: e.pointerId, l: e.clientX, v: 0 }; if (v) { angle(e); esc.setPointerCapture(e.pointerId); } });
+    esc.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x; if (drag.k === 'a') { angle(e); return; } if (!drag.k && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.k = 'x'; esc.setPointerCapture(e.pointerId); } if (drag.k === 'x') { p = cl(drag.p - dx / W * 1.1, -.12, 2.12); drag.v = e.clientX - drag.l; drag.l = e.clientX; } });
+    const fi = () => { if (!drag) return; const d = drag; drag = null; if (d.k === 'x') { const m = p - d.p, i = Math.round(d.p); tria(K[cl(Math.abs(m) > .16 ? i + Math.sign(m) : i, 0, 2)]); } };
+    esc.addEventListener('pointerup', fi); esc.addEventListener('pointercancel', fi);
+    // En salpar, el patí surt de l'escena i s'obre el simulador
+    go.addEventListener('click', e => { if (!GO[el.dataset.e][1]) { e.preventDefault(); return; } if (el.dataset.e !== 'pati' || quiet || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (!surt) { surt = .01; setTimeout(() => { location.href = go.href; }, 520); } });
+    addEventListener('pageshow', () => { surt = 0; });
+    new ResizeObserver(() => { mida(); if (W && vis) { if (quiet) viu(); else dibuixa(); } }).observe(esc);
+    new IntersectionObserver(v => { vis = v[v.length - 1].isIntersecting; if (vis && !W) mida(); viu(); }).observe(esc);
+    return { tria };
+})();
 </script>
 
 <script>
