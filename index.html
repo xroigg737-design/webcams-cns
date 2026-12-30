@@ -2219,7 +2219,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.72<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.73<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -5531,7 +5531,7 @@ function tancaSimulador() {
 var SX = (function() {
     const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
     const x = cv.getContext('2d'), K = ['pati', 'cata', 'aero'],  quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const GO = { pati: ['Salpa', 'simulador.html'], cata: ['Salpa', 'https://claude.ai/artifact/S9thW3htCAtk1eyedKHTms'], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
+    const GO = { pati: ['Salpa', 'simulador.html'], cata: ['Puja i navega', 'https://claude.ai/artifact/S9thW3htCAtk1eyedKHTms'], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
     // Cel (dalt, mig, horitzó) i mar (lluny, a prop) de cada escena
     const C = [['#1a2150', '#8d3f78', '#ffae5e', '#b8567a', '#101c45'], ['#0a4a8a', '#2e90d8', '#d4ecff', '#2a7eb8', '#0e3558'], ['#04121f', '#062235', '#0a3344', '#07283a', '#031019']]
         .map(a => a.map(c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16))));
