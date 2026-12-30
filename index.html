@@ -2219,7 +2219,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.73<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.74<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2990,10 +2990,10 @@
                         <canvas id="sx-cv" aria-hidden="true"></canvas>
                         <div class="sx-cap">
                             <div data-e="pati" class="on"><h3>Patí Català</h3><p class="sx-autor">by Aleix Munté</p><p>Regata sense timó: tot és pes i escota.</p></div>
-                            <div data-e="cata"><h3>Catamarà</h3><p class="sx-autor">by Preciosso</p><p>Regata de Clase A: reglaje i estratègia.</p></div>
+                            <div data-e="cata"><h3>Catamarà</h3><p class="sx-autor">by Jaime Recasens</p><p>Regata de Clase A: reglaje i estratègia.</p></div>
                             <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Llisca el dit i canvia l'angle de la vela.</p></div>
                         </div>
-                        <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Salpa: obre el simulador de patí"><span>Salpa</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
+                        <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Puja i navega: obre el simulador de patí"><span>Puja i navega</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
                     </div>
                     <div class="sx-dock" role="group" aria-label="Tria el vaixell">
                         <button type="button" data-e="pati" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2l2 15"/><path d="M15 2.500C9 6 5.500 10 4 14.500c4 1 8.500 1 12.600 0"/><path d="M2.500 18.500h19l-1.500 2.500H4z"/></svg>Patí</button>
@@ -5531,7 +5531,7 @@ function tancaSimulador() {
 var SX = (function() {
     const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
     const x = cv.getContext('2d'), K = ['pati', 'cata', 'aero'],  quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const GO = { pati: ['Salpa', 'simulador.html'], cata: ['Puja i navega', 'https://claude.ai/artifact/S9thW3htCAtk1eyedKHTms'], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
+    const GO = { pati: ['Puja i navega', 'simulador.html'], cata: ['Puja i navega', 'https://claude.ai/artifact/S9thW3htCAtk1eyedKHTms'], aero: ['Obre el simulador', 'https://i-xr.duckdns.org/simulador-proves/'] };
     // Cel (dalt, mig, horitzó) i mar (lluny, a prop) de cada escena
     const C = [['#1a2150', '#8d3f78', '#ffae5e', '#b8567a', '#101c45'], ['#0a4a8a', '#2e90d8', '#d4ecff', '#2a7eb8', '#0e3558'], ['#04121f', '#062235', '#0a3344', '#07283a', '#031019']]
         .map(a => a.map(c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16))));
@@ -5684,7 +5684,7 @@ var SX = (function() {
     let SXt = 0, reg = 'pati';
     const viu = () => { if (quiet) { if (vis) { p = to; el.style.setProperty('--p', Math.min(1, p)); aoa = aoaTo; dibuixa(); } return; } if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(pas); } };
     function tria(k) {
-        to = K.indexOf(k); if (to < 2) reg = k; el.dataset.e = k; go.firstElementChild.textContent = GO[k][0]; go.setAttribute('aria-label', k === 'pati' ? 'Salpa: obre el simulador de patí' : k === 'aero' ? 'Obre el simulador d\'aerodinàmica' : 'Salpa: obre el simulador de catamarà');
+        to = K.indexOf(k); if (to < 2) reg = k; el.dataset.e = k; go.firstElementChild.textContent = GO[k][0]; go.setAttribute('aria-label', k === 'pati' ? 'Puja i navega: obre el simulador de patí' : k === 'aero' ? 'Obre el simulador d\'aerodinàmica' : 'Puja i navega: obre el simulador de catamarà');
         if (GO[k][1]) { go.href = GO[k][1]; go.removeAttribute('aria-disabled'); } else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
         if (k === 'aero' || k === 'cata') { go.target = '_blank'; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
         el.querySelectorAll('.sx-cap > div, .sx-mes > div').forEach(d => d.classList.toggle('on', d.dataset.e === k));
