@@ -1296,7 +1296,7 @@
         .sx-grup b { display: block; font-size: 1.16em; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
         .sx-grup span span { display: block; font-size: 0.84em; font-weight: 600; line-height: 1.25; margin-top: 3px; opacity: .85; }
         .sx[data-e="aero"] .sx-dock { display: none; }
-        .sx[data-e="aero"] .sx-mes { margin-top: 6px; }
+        .sx[data-e="aero"] .sx-mes { margin-top: 14px; }
         .sx-dock { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 14px; }
         .sx-dock::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.14); }
         .sx-dock::after {
@@ -1320,8 +1320,18 @@
         .sx-mes a:hover, .sx-mes button:hover { background: rgba(255,255,255,0.14); }
         .sx-mes svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--c); }
         .sx-mes p { margin: 0; font-size: 0.92em; line-height: 1.4; color: rgba(255,255,255,0.72); text-align: center; }
+        .sx-mes .sx-intro { flex-direction: column; align-items: stretch; }
+        .sx-mes .sx-intro:not(.on) { display: none; }
+        .sx-intro button { gap: 18px; justify-content: flex-start; padding: 10px; border-radius: 18px; }
+        .sx-intro b { display: block; font-size: 1.24em; font-weight: 800; }
+        .sx-intro b + span { display: block; margin-top: 4px; font-weight: 500; line-height: 1.35; color: rgba(255,255,255,0.75); }
+        .sx-mini { position: relative; flex: 0 0 min(44%, 270px); border-radius: 11px; overflow: hidden; }
+        .sx-mini img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+        .sx-mini i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--c); color: #0e1a33; display: grid; place-items: center; transition: transform .25s ease; }
+        .sx-mini i svg { width: 26px; height: 26px; color: inherit; }
+        .sx-intro button:hover .sx-mini i { transform: scale(1.1); }
         @media (max-width: 560px) {
-            .sx { padding: 12px 0 4px; }
+            .sx { padding: 12px 0 4px; } .sx-mini i { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .sx-intro button { gap: 14px; }
             .sx-grup { gap: 8px; } .sx-grup button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 14px; }
             .sx-grup svg { width: 28px; height: 28px; }
             .sx-cap { left: 20px; top: 20px; } .sx-go { left: 20px; bottom: 20px; }
@@ -2209,7 +2219,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.67<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.68<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2995,7 +3005,10 @@
                             <button type="button" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/></svg>Vídeo tutorial</button>
                         </div>
                         <div data-e="cata"><p>Quan estigui a punt, el trobaràs aquí.</p></div>
-                        <div data-e="aero"><p>En desenvolupament: hi pot haver canvis cada dia.</p></div>
+                        <div data-e="aero" class="sx-intro">
+                            <button type="button" onclick="openVideoOverlay('video/intro-aerodinamica.mp4')"><span class="sx-mini"><img src="img/intro-aerodinamica.jpg" width="640" height="360" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></i></span><span><b>Vídeo d'introducció</b><span>Les funcions principals en un minut, al PC i al mòbil</span></span></button>
+                            <p>En desenvolupament: hi pot haver canvis cada dia.</p>
+                        </div>
                     </div>
                 </div>
             </div>
