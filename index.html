@@ -2219,7 +2219,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.80<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.81<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2921,10 +2921,10 @@
                         <span class="card-badge badge-regata">Replay</span>
                     </div>
                 </a>
-                <a class="card" href="#" onclick="obreSimulador();return false" id="card-simulador">
+                <a class="card" href="#" onclick="cockpitObre('simulador-menu-section',null,'regates-section');return false" id="card-simulador">
                     <img class="card-img" src="img/simulador-regates.jpg" alt="Regata de patins vista des de l'aire i perfil d'una vela amb les forces aerodinàmiques" loading="lazy">
                     <div class="card-body">
-                        <div class="card-name">Simulador Regates i Aerodinàmica</div>
+                        <div class="card-name">Simuladors</div>
                         <div class="card-desc">Navega un patí català virtual</div>
                         <span class="card-badge badge-regata">Simulador</span>
                     </div>
@@ -2970,37 +2970,57 @@
                     </div>
                 </div>
             </div>
-            <!-- Subsecció Simulador Regates i Aerodinàmica -->
-            <div class="apunts-panel" id="simulador-panel">
-                <button class="apunts-tornar" onclick="tancaSimulador()">&#8249; Menú anterior</button>
-                <div class="sx" id="sx" data-e="pati">
-                    <div class="sx-grup" role="group" aria-label="Tria l'apartat">
-                        <button type="button" data-g="reg" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h15l-3.500 4.500L20 13H5z"/><path d="M10 4v9M5 8.500h11.500"/></svg><span><b>Regates</b><span>Patí i catamarà</span></span></button>
-                        <button type="button" data-g="aero" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15C9 10 14 8.500 20 9.500" stroke-width="2.800"/><path d="M2 11C6 5 13 3 22 5"/><path d="M2 19c6 0 11-4.500 20-4.500"/><path d="M8 20.500c5-.5 8-2 14-2"/></svg><span><b>Aerodinàmica</b><span>Forces a la vela</span></span></button>
+        </section>
+
+        <!-- SIMULADORS — menú de dos blocs -->
+        <section class="category plegable" id="simulador-menu-section">
+            <div class="category-header">
+                <span class="category-icon">&#9881;</span>
+                <span class="category-title title-regata">Simuladors</span>
+            </div>
+            <hr class="category-line line-regata">
+            <div class="previ-matriu">
+                <button class="previ-card" type="button" data-sim="reg">
+                    <img src="img/simulador-regates.jpg" alt="" loading="lazy"><span>Regates</span></button>
+                <button class="previ-card" type="button" data-sim="aero">
+                    <img src="img/intro-aerodinamica.jpg" alt="" loading="lazy"><span>Aerodinàmica</span></button>
+            </div>
+        </section>
+
+        <!-- SIMULADOR — escena interactiva -->
+        <section class="category plegable" id="simulador-section">
+            <div class="category-header">
+                <span class="category-icon">&#9881;</span>
+                <span class="category-title title-regata">Simulador</span>
+            </div>
+            <hr class="category-line line-regata">
+            <div class="sx" id="sx" data-e="pati">
+                <div class="sx-grup" role="group" aria-label="Tria l'apartat">
+                    <button type="button" data-g="reg" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h15l-3.500 4.500L20 13H5z"/><path d="M10 4v9M5 8.500h11.500"/></svg><span><b>Regates</b><span>Patí i catamarà</span></span></button>
+                    <button type="button" data-g="aero" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15C9 10 14 8.500 20 9.500" stroke-width="2.800"/><path d="M2 11C6 5 13 3 22 5"/><path d="M2 19c6 0 11-4.500 20-4.500"/><path d="M8 20.500c5-.5 8-2 14-2"/></svg><span><b>Aerodinàmica</b><span>Forces a la vela</span></span></button>
+                </div>
+                <div class="sx-esc" id="sx-esc">
+                    <canvas id="sx-cv" aria-hidden="true"></canvas>
+                    <div class="sx-cap">
+                        <div data-e="pati" class="on"><h3>Patí Català</h3><p class="sx-autor">by Aleix Munté</p><p>Regata sense timó: tot és pes i escota.</p></div>
+                        <div data-e="cata"><h3>Cata - Classe A</h3><p class="sx-autor">by Jaime Recasens</p><p>Regata de Clase A: reglaje i estratègia.</p></div>
+                        <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Llisca el dit i canvia l'angle de la vela.</p></div>
                     </div>
-                    <div class="sx-esc" id="sx-esc">
-                        <canvas id="sx-cv" aria-hidden="true"></canvas>
-                        <div class="sx-cap">
-                            <div data-e="pati" class="on"><h3>Patí Català</h3><p class="sx-autor">by Aleix Munté</p><p>Regata sense timó: tot és pes i escota.</p></div>
-                            <div data-e="cata"><h3>Cata - Classe A</h3><p class="sx-autor">by Jaime Recasens</p><p>Regata de Clase A: reglaje i estratègia.</p></div>
-                            <div data-e="aero"><h3>Aerodinàmica</h3><p class="sx-autor">by Verdi</p><p>Llisca el dit i canvia l'angle de la vela.</p></div>
-                        </div>
-                        <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Puja i navega: obre el simulador de patí"><span>Puja i navega</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
+                    <a class="sx-go" id="sx-go" href="simulador.html" aria-label="Puja i navega: obre el simulador de patí"><span>Puja i navega</span><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></i></a>
+                </div>
+                <div class="sx-dock" role="group" aria-label="Tria el vaixell">
+                    <button type="button" data-e="pati" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2l2 15"/><path d="M15 2.500C9 6 5.500 10 4 14.500c4 1 8.500 1 12.600 0"/><path d="M2.500 18.500h19l-1.500 2.500H4z"/></svg>Patí</button>
+                    <button type="button" data-e="cata" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v14"/><path d="M12 3C8 6 5 10 4 15h8"/><path d="M14 5l6 10h-6"/><path d="M2 18h9l-1 3H4z"/><path d="M14 18h8l-2 3h-5z"/></svg>Cata - Classe A</button>
+                </div>
+                <div class="sx-mes">
+                    <div data-e="pati" class="on">
+                        <a href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></svg>Manual d'usuari</a>
+                        <button type="button" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/></svg>Vídeo tutorial</button>
                     </div>
-                    <div class="sx-dock" role="group" aria-label="Tria el vaixell">
-                        <button type="button" data-e="pati" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2l2 15"/><path d="M15 2.500C9 6 5.500 10 4 14.500c4 1 8.500 1 12.600 0"/><path d="M2.500 18.500h19l-1.500 2.500H4z"/></svg>Patí</button>
-                        <button type="button" data-e="cata" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2v14"/><path d="M12 3C8 6 5 10 4 15h8"/><path d="M14 5l6 10h-6"/><path d="M2 18h9l-1 3H4z"/><path d="M14 18h8l-2 3h-5z"/></svg>Cata - Classe A</button>
-                    </div>
-                    <div class="sx-mes">
-                        <div data-e="pati" class="on">
-                            <a href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z"/><path d="M12 6v14"/></svg>Manual d'usuari</a>
-                            <button type="button" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/></svg>Vídeo tutorial</button>
-                        </div>
-                        <div data-e="cata"><p>Simulador de regata Clase A: configura l'eixàrcia i competeix.</p></div>
-                        <div data-e="aero" class="sx-intro">
-                            <button type="button" onclick="openVideoOverlay('video/intro-aerodinamica.mp4')"><span class="sx-mini"><img src="img/intro-aerodinamica.jpg" width="640" height="360" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></i></span><span><b>Vídeo d'introducció</b><span>Les funcions principals en un minut, al PC i al mòbil</span></span></button>
-                            <p>En desenvolupament: hi pot haver canvis cada dia.</p>
-                        </div>
+                    <div data-e="cata"><p>Simulador de regata Clase A: configura l'eixàrcia i competeix.</p></div>
+                    <div data-e="aero" class="sx-intro">
+                        <button type="button" onclick="openVideoOverlay('video/intro-aerodinamica.mp4')"><span class="sx-mini"><img src="img/intro-aerodinamica.jpg" width="640" height="360" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></i></span><span><b>Vídeo d'introducció</b><span>Les funcions principals en un minut, al PC i al mòbil</span></span></button>
+                        <p>En desenvolupament: hi pot haver canvis cada dia.</p>
                     </div>
                 </div>
             </div>
@@ -5509,16 +5529,8 @@ function tancaApunts() {
     document.getElementById('apunts-panel').classList.remove('obert');
     document.getElementById('regates-cards').style.display = '';
 }
-function obreSimulador() {
-    document.getElementById('regates-cards').style.display = 'none';
-    var p = document.getElementById('simulador-panel');
-    p.classList.add('obert');
-    p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-function tancaSimulador() {
-    document.getElementById('simulador-panel').classList.remove('obert');
-    document.getElementById('regates-cards').style.display = '';
-}
+function obreSimulador() { cockpitObre('simulador-menu-section', null, 'regates-section'); }
+function tancaSimulador() { cockpitObre('simulador-menu-section'); }
 /* Simuladors: panorama marí de tres escenes en un sol llenç. A Regates es passa de patí a catamarà amb els botons o lliscant el dit; l'aerodinàmica és un apartat a part; només es dibuixa quan es veu */
 var SX = (function() {
     const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
@@ -5971,6 +5983,18 @@ window.CockpitSlots = (function() {
                 b.addEventListener('click', function() { window.cockpitObre('corrent-pressio-section'); });
                 sec.insertBefore(b, sec.children[2] || null);
             }
+        });
+    }
+
+    /* --- menú Simuladors: dues targetes obren el simulador en el mode triat --- */
+    var menuSim = document.getElementById('simulador-menu-section');
+    if (menuSim) {
+        menuSim.addEventListener('click', function(e) {
+            var carta = e.target.closest('.previ-card[data-sim]');
+            if (!carta || typeof window.cockpitObre !== 'function') return;
+            var mode = carta.dataset.sim;
+            window.cockpitObre('simulador-section', null, 'simulador-menu-section');
+            SX.tria(mode === 'aero' ? 'aero' : 'pati');
         });
     }
 
