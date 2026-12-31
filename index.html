@@ -1256,47 +1256,6 @@
         .video-btn:active { transform: scale(0.97); }
         .video-btn-icon { font-size: 1.1em; }
 
-        /* Compàs marí flotant */
-        .compas-flotant {
-            position: fixed; bottom: 80px; right: 16px; z-index: 9000;
-            width: 120px; height: 120px;
-            touch-action: none; cursor: grab;
-            user-select: none; -webkit-user-select: none;
-            filter: drop-shadow(0 4px 16px rgba(0,0,0,0.55));
-        }
-        @media (min-width: 700px) { .compas-flotant { width: 150px; height: 150px; } }
-        .compas-flotant.arrossegant { cursor: grabbing; }
-        .compas-carcassa {
-            width: 100%; height: 100%; border-radius: 50%;
-            background: radial-gradient(circle at 38% 32%, #f2f2f2, #d0d0d0 55%, #aaa 100%);
-            box-shadow: inset 0 2px 6px rgba(255,255,255,0.7), inset 0 -4px 8px rgba(0,0,0,0.18);
-            padding: 11%; box-sizing: border-box;
-        }
-        .compas-vidre {
-            width: 100%; height: 100%; border-radius: 50%;
-            background: #0a0a0a; overflow: hidden; position: relative;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.9);
-        }
-        .compas-targeta {
-            position: absolute; inset: 2%; border-radius: 50%;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .compas-lubber {
-            position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
-            width: 2px; height: 22%; background: #ffd740; z-index: 2;
-            border-radius: 1px; box-shadow: 0 0 6px rgba(255,215,0,0.5);
-        }
-        .compas-reflex {
-            position: absolute; inset: 0; border-radius: 50%;
-            background: radial-gradient(ellipse 55% 35% at 42% 28%, rgba(255,255,255,0.10), transparent 70%);
-            pointer-events: none; z-index: 3;
-        }
-        .compas-graus {
-            position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
-            font-size: 0.6rem; font-weight: 800; color: #ffd740;
-            text-shadow: 0 1px 4px rgba(0,0,0,0.9); white-space: nowrap; pointer-events: none;
-        }
-
         /* Simuladors: dos apartats, Regates (patí i catamarà) i Aerodinàmica, sobre una escena viva */
         .sx { --c: #ffc65c; max-width: 860px; margin: 0 auto; padding: 14px 12px 6px; }
         .sx[data-e="cata"] { --c: #b9d7e8; }
@@ -2260,7 +2219,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.82<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.83<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -3073,18 +3032,6 @@
 
 </div>
 
-<!-- Compàs marí flotant -->
-<div class="compas-flotant" id="compas-flotant" style="display:none">
-    <div class="compas-carcassa">
-        <div class="compas-vidre">
-            <svg class="compas-targeta" id="compas-targeta" viewBox="0 0 200 200"></svg>
-            <div class="compas-lubber"></div>
-            <div class="compas-reflex"></div>
-        </div>
-    </div>
-    <div class="compas-graus" id="compas-graus">--</div>
-</div>
-
 <footer>Copyright Patinaire Verdi</footer>
 
 <script>
@@ -3158,7 +3105,6 @@
         const dir = d.dir || 0;
         const spd = d.speed_kn ?? 0;
         window.ventDirActual = dir;   // la fa servir ?solape=
-        if (window.compassGauge) window.compassGauge(dir);
         const dirS = degToCompass(dir);
         const ventNom = degToVentCatala(dir, spd);
         const mapCol = arcColor(spd);
@@ -6234,98 +6180,6 @@ document.addEventListener('DOMContentLoaded', function(){
           });
       })
       .catch(function(){});   // sense xarxa o sense permis: ens quedem com estem
-})();
-</script>
-
-<script>
-/* Compàs marí flotant — genera la rosa, arrossega, i gira amb el vent */
-(function() {
-    var svg = document.getElementById('compas-targeta');
-    var el = document.getElementById('compas-flotant');
-    var grausEl = document.getElementById('compas-graus');
-    if (!svg || !el) return;
-    var NS = 'http://www.w3.org/2000/svg';
-
-    var bg = document.createElementNS(NS, 'circle');
-    bg.setAttribute('cx', 100); bg.setAttribute('cy', 100); bg.setAttribute('r', 97);
-    bg.setAttribute('fill', '#111'); svg.appendChild(bg);
-
-    var CARDS = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
-    var INTER = { 45: 'NE', 135: 'SE', 225: 'SW', 315: 'NW' };
-
-    for (var d = 0; d < 360; d += 5) {
-        var maj = d % 30 === 0, mid = d % 10 === 0, inter = INTER[d];
-        var g = document.createElementNS(NS, 'g');
-        g.setAttribute('transform', 'rotate(' + d + ' 100 100)');
-        var r1 = maj ? 73 : mid ? 80 : 86, r2 = 95;
-        var line = document.createElementNS(NS, 'line');
-        line.setAttribute('x1', 100); line.setAttribute('y1', 100 - r2);
-        line.setAttribute('x2', 100); line.setAttribute('y2', 100 - r1);
-        line.setAttribute('stroke', d === 0 ? '#ef5350' : '#fff');
-        line.setAttribute('stroke-width', maj ? 2.2 : mid ? 1.3 : 0.7);
-        if (!maj && !mid) line.setAttribute('opacity', '0.45');
-        g.appendChild(line);
-
-        if (CARDS[d] !== undefined) {
-            var t1 = document.createElementNS(NS, 'text');
-            t1.setAttribute('x', 100); t1.setAttribute('y', 100 - 57);
-            t1.setAttribute('text-anchor', 'middle'); t1.setAttribute('dominant-baseline', 'central');
-            t1.setAttribute('fill', d === 0 ? '#ef5350' : '#fff');
-            t1.setAttribute('font-size', '20'); t1.setAttribute('font-weight', '900');
-            t1.setAttribute('font-family', 'system-ui,sans-serif');
-            t1.textContent = CARDS[d]; g.appendChild(t1);
-        } else if (inter) {
-            var t2 = document.createElementNS(NS, 'text');
-            t2.setAttribute('x', 100); t2.setAttribute('y', 100 - 59);
-            t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('dominant-baseline', 'central');
-            t2.setAttribute('fill', 'rgba(255,255,255,0.6)');
-            t2.setAttribute('font-size', '10'); t2.setAttribute('font-weight', '700');
-            t2.setAttribute('font-family', 'system-ui,sans-serif');
-            t2.textContent = inter; g.appendChild(t2);
-        } else if (maj) {
-            var t3 = document.createElementNS(NS, 'text');
-            t3.setAttribute('x', 100); t3.setAttribute('y', 100 - 59);
-            t3.setAttribute('text-anchor', 'middle'); t3.setAttribute('dominant-baseline', 'central');
-            t3.setAttribute('fill', '#fff');
-            t3.setAttribute('font-size', d >= 100 ? '11' : '13');
-            t3.setAttribute('font-weight', '700');
-            t3.setAttribute('font-family', 'system-ui,sans-serif');
-            t3.textContent = String(d); g.appendChild(t3);
-        }
-        svg.appendChild(g);
-    }
-
-    // Arrossegar
-    var drag = null, shown = false;
-    try {
-        var pos = localStorage.getItem('compas-pos');
-        if (pos) { var p = pos.split(','); el.style.left = p[0]; el.style.top = p[1]; el.style.right = 'auto'; el.style.bottom = 'auto'; }
-    } catch(e) {}
-
-    el.addEventListener('pointerdown', function(e) {
-        if (e.button) return;
-        var r = el.getBoundingClientRect();
-        drag = { x: e.clientX - r.left, y: e.clientY - r.top, moved: false };
-        el.classList.add('arrossegant'); el.setPointerCapture(e.pointerId); e.preventDefault();
-    });
-    el.addEventListener('pointermove', function(e) {
-        if (!drag) return; drag.moved = true;
-        var nx = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, e.clientX - drag.x));
-        var ny = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, e.clientY - drag.y));
-        el.style.left = nx + 'px'; el.style.top = ny + 'px'; el.style.right = 'auto'; el.style.bottom = 'auto';
-    });
-    el.addEventListener('pointerup', function() {
-        if (!drag) return; el.classList.remove('arrossegant');
-        if (drag.moved) { try { localStorage.setItem('compas-pos', el.style.left + ',' + el.style.top); } catch(e) {} }
-        drag = null;
-    });
-
-    var DIRS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-    window.compassGauge = function(dir) {
-        if (!shown) { el.style.display = ''; shown = true; }
-        svg.style.transform = 'rotate(' + (-dir) + 'deg)';
-        if (grausEl) grausEl.textContent = Math.round(dir) + '\u00b0 ' + DIRS[Math.round(dir / 22.5) % 16];
-    };
 })();
 </script>
 
