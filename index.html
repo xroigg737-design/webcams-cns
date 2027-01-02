@@ -2030,6 +2030,9 @@
                 background: linear-gradient(168deg, #4a7290 0%, #34556e 55%, #294159 100%);
             }
         }
+        /* Training: l'únic indicador que no té el marc pintat a la foto, se'l dibuixa ell */
+        .ch-spot.marc { background: linear-gradient(168deg, rgba(74,114,144,0.94), rgba(41,65,89,0.94));
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55), 0 6px 18px rgba(0,0,0,0.35); }
         /* Pressió atmosfèrica */
         .press-cos { padding: 6px 12px 14px; }
         .press-ara { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 4px 2px 12px; }
@@ -2219,7 +2222,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.83<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.84<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2448,6 +2451,9 @@
                 <button class="ch-spot filled" style="--x:64.8;--y:44.7;--w:25.8;--h:17.3;--peu-b:1.45%"
                         data-slot="regates" data-target="regates-section" aria-label="Regates">
                     <span class="ch-slot carta" id="slot-regates"><picture><source type="image/webp" srcset="img/w-regates.webp"><img class="ch-th" src="img/w-regates.jpg" alt="" loading="lazy"></picture><span class="ch-peu ch-fit"><span class="ch-tx">Regates</span></span></span></button>
+                <button class="ch-spot filled marc" style="--x:36.7;--y:62.5;--w:25.6;--h:17.3;--peu-b:2.35%"
+                        data-slot="training" data-target="training-section" aria-label="Training">
+                    <span class="ch-slot carta" id="slot-training"><picture><source type="image/webp" srcset="img/w-training.webp"><img class="ch-th" src="img/w-training.jpg" alt="" loading="lazy"></picture><span class="ch-peu ch-fit"><span class="ch-tx">Training</span></span></span></button>
             </div>
         </section>
 
@@ -2969,6 +2975,45 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- TRAINING: material de teoria que l'app ja té -->
+        <section class="category plegable" id="training-section">
+            <div class="category-header">
+                <span class="category-icon">&#127891;</span>
+                <span class="category-title title-regata">Training</span>
+            </div>
+            <hr class="category-line line-regata">
+            <div class="cards category-cards">
+                <a class="card" href="video/intro-aerodinamica.mp4" onclick="openVideoOverlay('video/intro-aerodinamica.mp4');return false">
+                    <img class="card-img" src="img/intro-aerodinamica.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">Aerodinàmica de la vela</div>
+                        <div class="card-desc">Vídeo d’introducció</div>
+                    </div>
+                </a>
+                <a class="card" href="video/tutorial-pati-catala.mp4" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4');return false">
+                    <img class="card-img" src="img/simulador.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">El patí català</div>
+                        <div class="card-desc">Vídeo tutorial</div>
+                    </div>
+                </a>
+                <a class="card" href="video/regles-regates-ca.mp4" onclick="openVideoOverlay('video/regles-regates-ca.mp4');return false">
+                    <img class="card-img" src="img/regates-image.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">Reglament de regates</div>
+                        <div class="card-desc">Vídeo sobre les regles</div>
+                    </div>
+                </a>
+                <a class="card" href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener">
+                    <img class="card-img" src="img/w-training.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">Manual del patí català</div>
+                        <div class="card-desc">Instruccions en PDF</div>
+                    </div>
+                </a>
             </div>
         </section>
 
