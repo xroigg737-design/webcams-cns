@@ -1284,7 +1284,7 @@
         .sx-go[aria-disabled="true"] { background: rgba(14,26,51,0.55); color: #fff; padding: 0 24px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.5); cursor: default; }
         .sx-go[aria-disabled="true"] i { display: none; }
         .sx-go:focus-visible, .sx-grup button:focus-visible, .sx-dock button:focus-visible, .sx-mes a:focus-visible, .sx-mes button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-        .sx-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .sx-grup { display: none; } /* Regates i Aerodinàmica s'obren per separat, des de seccions diferents */
         .sx-grup button {
             --g: #ffc65c; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 18px; text-align: left; border: 0; border-radius: 18px;
             background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.62); font: inherit; cursor: pointer; transition: background .3s ease, color .3s ease; -webkit-tap-highlight-color: transparent;
@@ -1332,7 +1332,7 @@
         .sx-intro button:hover .sx-mini i { transform: scale(1.1); }
         @media (max-width: 560px) {
             .sx { padding: 12px 0 4px; } .sx-mini i { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .sx-intro button { gap: 14px; }
-            .sx-grup { gap: 8px; } .sx-grup button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 14px; }
+            .sx-grup button { flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 12px 14px; }
             .sx-grup svg { width: 28px; height: 28px; }
             .sx-cap { left: 20px; top: 20px; } .sx-go { left: 20px; bottom: 20px; }
         }
@@ -1365,6 +1365,7 @@
             color: #ffb74d; text-decoration: none; font-size: 0.82em; font-weight: 600;
             transition: all 0.2s ease; cursor: pointer;
         }
+        button.apunts-link { width: 100%; box-sizing: border-box; text-align: left; }
         .apunts-link:last-child { margin-bottom: 0; }
         .apunts-link:hover { background: rgba(255,183,77,0.18); border-color: rgba(255,183,77,0.4); transform: translateY(-1px); }
         .apunts-link:active { transform: scale(0.97); }
@@ -2222,7 +2223,7 @@
         <img class="header-photo" src="img/verdi.jpg?v=596" alt="Patí català navegant">
         <div class="header-text">
             <h1>Avui Regu ?<span class="title-accent">&mdash; Sitges &mdash;</span></h1>
-            <div class="subtitle">v7.84<span id="tempsCarrega"></span></div>
+            <div class="subtitle">v7.85<span id="tempsCarrega"></span></div>
         </div>
     </div>
 </header>
@@ -2927,26 +2928,56 @@
                         <span class="card-badge badge-regata">Replay</span>
                     </div>
                 </a>
-                <a class="card" href="#" onclick="cockpitObre('simulador-menu-section',null,'regates-section');return false" id="card-simulador">
-                    <img class="card-img" src="img/simulador-regates.jpg" alt="Regata de patins vista des de l'aire i perfil d'una vela amb les forces aerodinàmiques" loading="lazy">
+                <a class="card" href="#" onclick="obreSim('pati','regates-section');return false" id="card-simulador">
+                    <img class="card-img" src="img/simulador-regates.jpg" alt="Regata de patins vista des de l'aire" loading="lazy">
                     <div class="card-body">
-                        <div class="card-name">Simuladors</div>
-                        <div class="card-desc">Navega un patí català virtual</div>
+                        <div class="card-name">Simuladors de regates</div>
+                        <div class="card-desc">Patí català i catamarà</div>
                         <span class="card-badge badge-regata">Simulador</span>
                     </div>
                 </a>
-                <a class="card" href="#" onclick="obreApunts();return false" id="card-apunts">
-                    <img class="card-img" src="img/regates-image.jpg" alt="Apunts i vídeos de regates" loading="lazy">
+            </div>
+        </section>
+
+        <!-- TRAINING: material de teoria que l'app ja té -->
+        <section class="category plegable" id="training-section">
+            <div class="category-header">
+                <span class="category-icon">&#127891;</span>
+                <span class="category-title title-regata">Training</span>
+            </div>
+            <hr class="category-line line-regata">
+            <div class="cards category-cards">
+                <a class="card" href="#" onclick="obreSim('aero','training-section');return false">
+                    <img class="card-img" src="img/w-aero-sim.jpg" alt="" loading="lazy">
                     <div class="card-body">
-                        <div class="card-name">Apunts i Vídeos</div>
-                        <div class="card-desc">Reglament, regles i formació</div>
-                        <span class="card-badge badge-regata">Aprèn</span>
+                        <div class="card-name">Simulador d’aerodinàmica</div>
+                        <div class="card-desc">Canvia l’angle de la vela</div>
+                    </div>
+                </a>
+                <a class="card" href="video/intro-aerodinamica.mp4" onclick="openVideoOverlay('video/intro-aerodinamica.mp4');return false">
+                    <img class="card-img" src="img/intro-aerodinamica.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">Aerodinàmica de la vela</div>
+                        <div class="card-desc">Vídeo d’introducció</div>
+                    </div>
+                </a>
+                <a class="card" href="video/tutorial-pati-catala.mp4" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4');return false">
+                    <img class="card-img" src="img/simulador.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">El patí català</div>
+                        <div class="card-desc">Vídeo tutorial</div>
+                    </div>
+                </a>
+                <a class="card" href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener">
+                    <img class="card-img" src="img/w-training.jpg" alt="" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-name">Manual del patí català</div>
+                        <div class="card-desc">Instruccions en PDF</div>
                     </div>
                 </a>
             </div>
             <!-- Subsecció Apunts i Vídeos -->
-            <div class="apunts-panel" id="apunts-panel">
-                <button class="apunts-tornar" onclick="tancaApunts()">&#8249; Menú anterior</button>
+            <div class="apunts-panel obert" id="apunts-panel">
                 <div class="apunts-grid" style="margin-top:12px">
                     <div class="apunts-bloc">
                         <h3 class="apunts-bloc-title"><span class="ab-icon">&#128214;</span> Reglament</h3>
@@ -2978,59 +3009,6 @@
             </div>
         </section>
 
-        <!-- TRAINING: material de teoria que l'app ja té -->
-        <section class="category plegable" id="training-section">
-            <div class="category-header">
-                <span class="category-icon">&#127891;</span>
-                <span class="category-title title-regata">Training</span>
-            </div>
-            <hr class="category-line line-regata">
-            <div class="cards category-cards">
-                <a class="card" href="video/intro-aerodinamica.mp4" onclick="openVideoOverlay('video/intro-aerodinamica.mp4');return false">
-                    <img class="card-img" src="img/intro-aerodinamica.jpg" alt="" loading="lazy">
-                    <div class="card-body">
-                        <div class="card-name">Aerodinàmica de la vela</div>
-                        <div class="card-desc">Vídeo d’introducció</div>
-                    </div>
-                </a>
-                <a class="card" href="video/tutorial-pati-catala.mp4" onclick="openVideoOverlay('video/tutorial-pati-catala.mp4');return false">
-                    <img class="card-img" src="img/simulador.jpg" alt="" loading="lazy">
-                    <div class="card-body">
-                        <div class="card-name">El patí català</div>
-                        <div class="card-desc">Vídeo tutorial</div>
-                    </div>
-                </a>
-                <a class="card" href="video/regles-regates-ca.mp4" onclick="openVideoOverlay('video/regles-regates-ca.mp4');return false">
-                    <img class="card-img" src="img/regates-image.jpg" alt="" loading="lazy">
-                    <div class="card-body">
-                        <div class="card-name">Reglament de regates</div>
-                        <div class="card-desc">Vídeo sobre les regles</div>
-                    </div>
-                </a>
-                <a class="card" href="https://i-xr.duckdns.org/video/PATI-CATALA-instruccions.pdf" target="_blank" rel="noopener">
-                    <img class="card-img" src="img/w-training.jpg" alt="" loading="lazy">
-                    <div class="card-body">
-                        <div class="card-name">Manual del patí català</div>
-                        <div class="card-desc">Instruccions en PDF</div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- SIMULADORS — menú de dos blocs -->
-        <section class="category plegable" id="simulador-menu-section">
-            <div class="category-header">
-                <span class="category-icon">&#9881;</span>
-                <span class="category-title title-regata">Simuladors</span>
-            </div>
-            <hr class="category-line line-regata">
-            <div class="previ-matriu">
-                <button class="previ-card" type="button" data-sim="reg">
-                    <img src="img/simulador-regates.jpg" alt="" loading="lazy"><span>Regates</span></button>
-                <button class="previ-card" type="button" data-sim="aero">
-                    <img src="img/intro-aerodinamica.jpg" alt="" loading="lazy"><span>Aerodinàmica</span></button>
-            </div>
-        </section>
 
         <!-- SIMULADOR — escena interactiva -->
         <section class="category plegable" id="simulador-section">
@@ -5564,18 +5542,8 @@ document.getElementById('videoOverlay').addEventListener('click', function(e) {
     if (e.target === this) closeVideoOverlay();
 });
 
-function obreApunts() {
-    document.getElementById('regates-cards').style.display = 'none';
-    var p = document.getElementById('apunts-panel');
-    p.classList.add('obert');
-    p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-function tancaApunts() {
-    document.getElementById('apunts-panel').classList.remove('obert');
-    document.getElementById('regates-cards').style.display = '';
-}
-function obreSimulador() { cockpitObre('simulador-menu-section', null, 'regates-section'); }
-function tancaSimulador() { cockpitObre('simulador-menu-section'); }
+/* Cada secció obre el seu simulador directament: Regates el patí, Training l'aerodinàmica */
+function obreSim(mode, pare) { cockpitObre('simulador-section', null, pare); SX.tria(mode); }
 /* Simuladors: panorama marí de tres escenes en un sol llenç. A Regates es passa de patí a catamarà amb els botons o lliscant el dit; l'aerodinàmica és un apartat a part; només es dibuixa quan es veu */
 var SX = (function() {
     const el = document.getElementById('sx'), esc = document.getElementById('sx-esc'), cv = document.getElementById('sx-cv'), go = document.getElementById('sx-go');
@@ -6028,18 +5996,6 @@ window.CockpitSlots = (function() {
                 b.addEventListener('click', function() { window.cockpitObre('corrent-pressio-section'); });
                 sec.insertBefore(b, sec.children[2] || null);
             }
-        });
-    }
-
-    /* --- menú Simuladors: dues targetes obren el simulador en el mode triat --- */
-    var menuSim = document.getElementById('simulador-menu-section');
-    if (menuSim) {
-        menuSim.addEventListener('click', function(e) {
-            var carta = e.target.closest('.previ-card[data-sim]');
-            if (!carta || typeof window.cockpitObre !== 'function') return;
-            var mode = carta.dataset.sim;
-            window.cockpitObre('simulador-section', null, 'simulador-menu-section');
-            SX.tria(mode === 'aero' ? 'aero' : 'pati');
         });
     }
 
